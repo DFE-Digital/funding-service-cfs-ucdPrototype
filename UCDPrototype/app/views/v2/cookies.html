@@ -1,0 +1,314 @@
+{% extends "layouts/v2.html" %}
+
+{% block pageTitle %}
+  Cookies – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {% include "includes/phaseBanner.html" %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <!-- hidden cookie option update banner -->
+      <div id="notification-banner" hidden>
+        {% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+        {% set html %}
+          <p class="govuk-notification-banner__heading">
+            You’ve set your cookie preferences. <a class="govuk-notification-banner__link" href="javascript:window.history.back()">Go back to the page you were looking at</a>.
+          </p>
+        {% endset %}
+
+        {{ govukNotificationBanner({
+          type: "success",
+          html: html
+        }) }}
+      </div>
+
+      <!-- Cookies heading -->
+      <h1 class="govuk-heading-l">
+        Cookies
+      </h1>
+
+      <!-- Cookies body -->
+      <p class="govuk-body">Cookies are small files saved on your phone, tablet or computer when you visit a website. At DfE, we use cookies to ensure our website and digital services operate seamlessly. They help to gather valuable insights into how you engage with our services.</p>
+      
+
+      <!-- Essential cookies heading -->
+      <h2 class="govuk-heading-m">
+        Essential cookies
+      </h2>
+     
+      <!-- Essential cookies body -->
+      <p class="govuk-body">Keeping you secure and connected</p>
+      <p class="govuk-body">Essential cookies are vital to maintaining the security of your information and ensuring DfE runs efficiently.</p>
+
+      <!-- Essential cookies table -->
+      {% from "govuk/components/table/macro.njk" import govukTable %}
+      {{ govukTable({
+        head: [
+          {
+            text: "Name",
+            classes: "govuk-!-width-one-quarter"
+          },
+          {
+            text: "Purpose",
+            classes: "govuk-!-width-one-half"
+          },
+          {
+            text: "Expiry",
+            classes: "govuk-!-width-one-quarter"
+          }
+        ],
+        rows: [
+          [
+            {
+              text: "AppServiceAuthSession"
+            },
+            {
+              text: "Authenticates user and maintain their session"
+            },
+            {
+              text: "Session"
+            }
+          ],
+          [
+            {
+              text: "AppServiceAuthSession1"
+            },
+            {
+              text: "Authenticates user and maintain their session"
+            },
+            {
+              text: "Session"
+            }
+          ],
+          [
+            {
+              text: "ai_authUser"
+            },
+            {
+              text: "Collects usage statistics, telemetry data and tracks authenticated users"
+            },
+            {
+              text: "Session"
+            }
+          ],
+          [
+            {
+              text: "ai_session"
+            },
+            {
+              text: "Maintains user states across pages"
+            },
+            {
+              text: "30 minutes"
+            }
+          ],
+          [
+            {
+              text: "cfs-skills-confirmation"
+            },
+            {
+              text: "Track user skill confirmation and hide confirmation page"
+            },
+            {
+              text: "24 hours"
+            }
+          ],
+          [
+            {
+              text: "SpsAuthenticatedUser"
+            },
+            {
+              text: "Track single page authentication"
+            },
+            {
+              text: "6 days and 22 hours"
+            }
+          ],
+          [
+            {
+              text: "VstsSession"
+            },
+            {
+              text: "Visual Studio session cookie"
+            },
+            {
+              text: "364 days and 22 hours"
+            }
+          ],
+          [
+            {
+              text: "ai_user"
+            },
+            {
+              text: "Collects usage statistics, telemetry data and identifies returning users"
+            },
+            {
+              text: "1 year"
+            }
+          ]
+        ]
+      }) }}
+
+      <!-- Analytics cookies heading -->
+      <h2 class="govuk-heading-m">
+        Analytics cookies (optional)
+      </h2>
+
+      <!-- Analytics cookies body -->
+      <p class="govuk-body">Enhancing your experience through insightful data</p>
+      <p class="govuk-body">With your consent, we employ analytics cookies like Google Analytics to collect data on how you interact with DfE services. This information is invaluable as it allows us to:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li><span class="govuk-body govuk-!-font-weight-bold">Understand user behaviour:</span> Gain insights into which features are most popular and how you navigate our services</li>
+        <li><span class="govuk-body govuk-!-font-weight-bold">Improve our digital services:</span> Identify areas to enhance to better meet your needs and preferences</li>
+        <li><span class="govuk-body govuk-!-font-weight-bold">Optimise performance:</span> Ensure that our digital services are efficient and responsive across all devices</li>
+      </ul>
+      <p class="govuk-body">By using analytics tools, we are committed to continually refining and improving your experience with DfE.</p>
+
+      <!-- MS Clarity cookies heading -->
+      <h2 class="govuk-heading-m">
+        Microsoft Clarity (optional)
+      </h2>
+
+      <!-- MS Clarity cookies body -->
+      <p class="govuk-body">Visualising user interactions for superior usability</p>
+      <p class="govuk-body">In addition to Google Analytics, we use Microsoft Clarity to gain a deeper understanding of your interactions with DfE digital services. Microsoft Clarity provides us with anonymised information with:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li><span class="govuk-body govuk-!-font-weight-bold">Heatmaps:</span> Visual representations of where users click, scroll and spend the most time</li>
+        <li><span class="govuk-body govuk-!-font-weight-bold">Session recordings:</span> Real-time anonymised recordings of user sessions to observe firsthand how colleagues engage with DfE services</li>
+        <li><span class="govuk-body govuk-!-font-weight-bold">Performance metrics:</span> Data on page load times and other performance indicators to ensure optimal performance</li>
+      </ul>
+      <p class="govuk-body">The insights gained help us to make informed decisions, improve usability and accessibility of DfE digital. By understanding user behaviour, we can create a more intuitive and satisfying experience for all colleagues.</p>
+
+
+      <!-- Analytics cookies / MS Clarity cookies table -->
+      {% from "govuk/components/table/macro.njk" import govukTable %}
+      {{ govukTable({
+        head: [
+          {
+            text: "Name",
+            classes: "govuk-!-width-one-quarter"
+          },
+          {
+            text: "Purpose",
+            classes: "govuk-!-width-one-half"
+          },
+          {
+            text: "Expiry",
+            classes: "govuk-!-width-one-quarter"
+          }
+        ],
+        rows: [
+          [
+            {
+              text: "CLID"
+            },
+            {
+              text: "Identifies the first-time Clarity saw this user on CFS using Clarity."
+            },
+            {
+              text: "1 year"
+            }
+          ],
+          [
+            {
+              text: "MUID"
+            },
+            {
+              text: "Identifies unique web browsers visiting CFS. These cookies are used for advertising, site analytics, and other operational purposes."
+            },
+            {
+              text: "1 year"
+            }
+          ],
+          [
+            {
+              text: "_clck"
+            },
+            {
+              text: "Stores the Clarity User ID and preferences, linked to CFS and user"
+            },
+            {
+              text: "1 year"
+            }
+          ],
+          [
+            {
+              text: "_clsk"
+            },
+            {
+              text: "Connects multiple page views by a user into a single Clarity session recording."
+            },
+            {
+              text: "24 hours"
+            }
+          ]
+        ]
+      }) }}
+
+      <!-- Privacy matters heading -->
+      <h2 class="govuk-heading-m">
+        Your privacy matters
+      </h2>
+
+      <!-- Privacy matters body -->
+      <p class="govuk-body">At DfE, we prioritise your privacy and are committed to transparent practices. </p>
+      <p class="govuk-body">Optional cookies are designed to enhance your interaction with DfE services, ensuring that the best possible experience can be provided to colleagues.</p>
+      <p class="govuk-body">If you choose to enable optional cookies, data collected is anonymised and handled with the stringent security and care to GOV.UK standards and best practices.</p>
+
+      <!-- Section break -->
+      <hr class="govuk-section-break govuk-section-break--m">
+
+      <!-- Analytics cookies selection option -->
+      {% from "govuk/components/radios/macro.njk" import govukRadios %}
+      {{ govukRadios({
+        classes: "govuk-radios--inline",
+        name: "analyticsCookie",
+        id: "analytics-Cookie",
+        value: data['analyticsCookie'],
+        fieldset: {
+          legend: {
+            text: "Do you want to accept analytics cookies?",
+            classes: "govuk-fieldset__legend--s"
+          }
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes"
+          },
+          {
+            value: "no",
+            text: "No"
+          }
+        ]
+      }) }}
+
+      <!-- Cookies save button -->
+      {% from "govuk/components/button/macro.njk" import govukButton %}
+      {{ govukButton({
+        text: "Save cookie settings",
+        id: "save-cookie-settings"
+      }) }}
+
+    </div>
+  </div>
+
+  <!-- Save confirmation banner -->
+  <script>
+    document.getElementById('save-cookie-settings').addEventListener('click', function() {
+      document.getElementById('notification-banner').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+
+{% endblock %}

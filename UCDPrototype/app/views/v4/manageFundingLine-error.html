@@ -1,0 +1,149 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+Manage funding line – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+
+{{ govukBackLink({
+text: "Back",
+href: "templatesDraft.html"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <!--Error notification-->
+    <div class="govuk-error-summary" data-module="govuk-error-summary">
+      <div role="alert">
+        <h2 class="govuk-error-summary__title">
+          There is a problem
+        </h2>
+        <div class="govuk-error-summary__body">
+          <ul class="govuk-list govuk-error-summary__list">
+            <li>
+              <a href="#event-name"> This funding line name is already in use. Enter a different name to continue</a>
+            </li>
+             <li>
+              <a href="#event-name">  You must enter an internal funding line name</a>
+            </li>
+             <li>
+              <a href="#event-name1">This funding line ID is already in use. Enter a different ID to continue</a>
+            </li>
+             <li>
+              <a href="#event-name1"> You must enter a funding line ID</a>
+            </li>
+            <li>
+              <a href="#event-name2"> You must enter a payment code</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h1 class="govuk-heading-l">
+      <span class="govuk-caption-l">Templates</span>
+      Edit a funding line
+    </h1>
+
+    {% include "includes/templateDetails.html" %}
+    <p class="govuk-body govuk-!-margin-top-6 govuk-!-margin-bottom-6">
+      <span class="govuk-tag govuk-tag--grey">v0.1 Draft</span>
+    </p>
+    <div class="govuk-form-group govuk-form-group--error">
+      <h2 class="govuk-label-wrapper">
+         <label class="govuk-label govuk-label--m" for="event-name">
+          Internal funding line name
+        </label>
+      </h2>
+      <div id="event-name-hint" class="govuk-hint">
+         The name used in calculations, for example ‘Total funding line’
+      </div>
+      <p id="more-detail-error" class="govuk-error-message">
+        <span class="govuk-visually-hidden">Error:</span> This funding line name is already in use. Enter a different name to continue
+      </p>
+      <input class="govuk-input govuk-!-width-two-thirds govuk-input--error" id="event-name" name="eventName"
+        type="text" value="Free courses for jobs learner support">
+    </div>
+    <div class="govuk-form-group">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="event-name1">
+         External funding line name
+        </label>
+      </h2>
+      <div id="event-name-hint" class="govuk-hint">
+        The name used in calculations, for example ‘Total funding line’
+      </div>
+      <!-- <p id="more-detail-error" class="govuk-error-message">
+        <span class="govuk-visually-hidden">Error:</span> Add a different external funding line name to continue
+      </p> -->
+      <input class="govuk-input govuk-!-width-two-thirds" id="event-name1" name="eventName1" type="text"
+        value="Payment allocation">
+    </div>
+    <div class="govuk-form-group govuk-form-group--error">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="event-name">
+          Funding line ID
+        </label>
+      </h2>
+      <p id="more-detail-error" class="govuk-error-message">
+        <span class="govuk-visually-hidden">Error:</span>You must enter a funding line ID
+      </p>
+      <input class="govuk-input govuk-!-width-one-quarter govuk-input--error" id="event-name1" name="eventName" type="text" value="FL001">
+    </div>
+
+    <div class="govuk-form-group">
+      <fieldset class="govuk-fieldset" aria-describedby="contact-hint">
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+          <h2 class="govuk-fieldset__heading">
+            Funding line type
+            </h1>
+        </legend>
+        <div id="contact-hint" class="govuk-hint">
+          Select one option
+        </div>
+        <div class="govuk-radios" data-module="govuk-radios">
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="contact" name="contact" type="radio" value="Information" >
+            <label class="govuk-label govuk-radios__label" for="contact">
+              Information
+            </label>
+          </div>
+
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="contact-2" name="contact" type="radio" value="Payment" checked
+              data-aria-controls="conditional-contact-2">
+            <label class="govuk-label govuk-radios__label" for="contact-2">
+              Payment
+            </label>
+          </div>
+          <div class="govuk-radios__conditional " id="conditional-contact-2">
+            <div class="govuk-form-group govuk-form-group--error">
+              <label class="govuk-label" for="contact-by-phone">
+                   Provide a funding line code (e.g. PSG-0001)
+                                </label>
+  <p id="more-detail-error" class="govuk-error-message">
+        <span class="govuk-visually-hidden">Error:</span>You must enter a payment code
+      </p>
+              <input class="govuk-input govuk-!-width-one-third govuk-input--error" id="contact-by-phone" name="eventName2" type="tel"
+                autocomplete="tel">
+            </div>
+          </div>
+
+        </div>
+      </fieldset>
+    </div>
+    <div class="govuk-button-group">
+      <button type="submit" id="saveButton" class="govuk-button" data-module="govuk-button">Save </button>
+      <a href="#" type="submit" class="govuk-button govuk-button--warning" data-module="govuk-button ">Delete </a>
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}

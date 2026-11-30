@@ -1,0 +1,284 @@
+{% extends "govuk-prototype-kit/layouts/unbranded.html" %}
+<!-- 
+{% block pageTitle %}
+  CFS version tracker – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %} -->
+
+
+{% block content %}
+
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+        <!-- Prototype kit heading -->
+        <h1 class="govuk-heading-xl">
+            {{ serviceName }} (CFS)<br /> prototype kit
+        </h1>
+
+        <!-- Index page warning -->
+        {% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+        {{ govukWarningText({
+        text: "This page tracks version history only - not for development or testing use.",
+        iconFallbackText: "Warning"
+        }) }}
+
+        <!-- GDS select -->
+        <form class="form govuk-!-margin-top-8" action="" method="post">
+            <div class="govuk-form-group">
+                <!-- caption and header -->
+                <h1 class="govuk-label-wrapper">
+                    <label class="govuk-label govuk-label--m" for="ver-name">
+                        Choose a version from the list.
+                    </label>
+                </h1>
+                <!-- hint -->
+                <div id="location-hint" class="govuk-hint">
+                    The table shows the latest version. Choose another from the dropdown to view its details.
+                </div>
+                <select class="govuk-select" id="ver-name" name="verName" aria-labelledby="ver-hint">
+                    <option value="4.0">Ver 4.0</option>
+                    <option value="3.0">Ver 3.0</option>
+                    <option value="2.0">Ver 2.0</option>
+                    <option value="1.0">Ver 1.0</option>
+                </select>
+            </div>
+            <!-- reset-button -->
+            <button id="reset-button" class="govuk-button govuk-button--secondary" type="button"
+                style="background-color:#1d70b8; color: white;">
+                Reset view
+            </button>
+        </form>
+
+
+        <!-- Version history table -->
+        <table class="govuk-table">
+            <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">Version</th>
+                    <th scope="col" class="govuk-table__header govuk-!-width-one-third">User Journey</th>
+                    <th scope="col" class="govuk-table__header govuk-!-width-one-third">Description</th>
+                    <th scope="col" class="govuk-table__header">Status</th>
+                </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+                 <!-- Version 4.0 -->
+                <tr class="govuk-table__row" id="v4.0">
+                    <th scope="row" class="govuk-table__header">
+                        <a href="/v4/startnow.html">v4.0</a>
+                    </th>
+                    <td class="govuk-table__cell">Templates <br /></td>
+                    <td class="govuk-table__cell">
+                        <details class="govuk-details">
+                            <summary class="govuk-details__summary">
+                                <span class="govuk-details__summary-text">
+                                    Design logs
+                                </span>
+                            </summary>
+                            <div class="govuk-details__text">
+                                <ul class="govuk-list govuk-list--bullet">
+                                    <li>Work in progress</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </td>
+                    <td class="govuk-table__cell">
+                        <strong class="govuk-tag govuk-tag--blue">
+                            Draft
+                        </strong>
+                    </td>
+                </tr>
+                <!-- Version 3.0 -->
+                <tr class="govuk-table__row" id="v3.0">
+                    <th scope="row" class="govuk-table__header">
+                        <a href="/v3/startnow.html">v3.0</a>
+                    </th>
+                    <td class="govuk-table__cell">Templates Round 1 <br />GOVUK/DfE rebranding <br /> Permissions</td>
+                    <td class="govuk-table__cell">
+                        <details class="govuk-details">
+                            <summary class="govuk-details__summary">
+                                <span class="govuk-details__summary-text">
+                                    Design logs
+                                </span>
+                            </summary>
+                            <div class="govuk-details__text">
+                                <ul class="govuk-list govuk-list--bullet">
+                                    <li>Work in progress</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </td>
+                    <td class="govuk-table__cell">
+                        <strong class="govuk-tag govuk-tag--blue">
+                            Draft
+                        </strong>
+                    </td>
+                </tr>
+                <!-- Version 2.0 -->
+                <tr class="govuk-table__row" id="v2.0">
+                    <th scope="row" class="govuk-table__header">
+                        <a href="/v2/startnow.html">v2.0</a>
+                    </th>
+                    <td class="govuk-table__cell">Permissions <br />DfE Cards <br />DfE Old header</td>
+                    <td class="govuk-table__cell">
+                        <details class="govuk-details">
+                            <summary class="govuk-details__summary">
+                                <span class="govuk-details__summary-text">
+                                    Design logs
+                                </span>
+                            </summary>
+                            <div class="govuk-details__text">
+                                <ul class="govuk-list govuk-list--bullet">
+                                    <li>Added a new permissions card component</li>
+                                    <li>Enhanced the comprehensive permissions workflow, including administrative
+                                        functionalities.</li>
+                                    <li>Introduced GDS service navigation</li>
+                                    <li>Introduced new Home page design with DfE card components</li>
+                                    <li>Designs for permissions journey</li>
+                                    <li>Introduced dynamic version control for route.js</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </td>
+                    <td class="govuk-table__cell">
+                        <strong class="govuk-tag govuk-tag--green">
+                            Completed
+                        </strong>
+                    </td>
+                </tr>
+                <!-- Version 1.0 -->
+                <tr class="govuk-table__row" id="v1.0">
+                    <th scope="row" class="govuk-table__header">
+                        <a href="/v1/startnow.html">v1.0</a>
+                    </th>
+                    <td class="govuk-table__cell">Prototype setup</td>
+                    <td class="govuk-table__cell">
+                        <details class="govuk-details">
+                            <summary class="govuk-details__summary">
+                                <span class="govuk-details__summary-text">
+                                    Design logs
+                                </span>
+                            </summary>
+                            <div class="govuk-details__text">
+                                <ul class="govuk-list govuk-list--bullet">
+                                    <li>Launch of the new CFS prototype kit</li>
+                                    <li>Introduction of the new DfE internal header</li>
+                                    <li>Updated internal DfE typeface to<a
+                                            href="https://design.education.gov.uk/design-system/dfe-frontend/styles/typography"
+                                            class="govuk-link" target="_blank"> Inter (opens in a new tab)</a></li>
+                                    <li>Added a cookie banner (on the start now page) for MS Clarity</li>
+                                    <li>Included a cookie page listing all essential and analytics cookies</li>
+                                    <li>Index page edits / code optimization (ongoing process - Latest Update date will
+                                        not be applicable for this)</li>
+                                    <li>Updated content for Clarity cookie table</li>
+                                    <li>Included the current CFS navigations as placeholder links in the DfE internal
+                                        header, designating them as primary and secondary links</li>
+                                    <li>Added GOVUK/DfE CSS classes for all bold styles</li>
+                                    <li>Introduced the CFS Startnow page</li>
+                                    <li>Implemented the landing page design for the home section and other related areas
+                                    </li>
+                                    <li>Introduced navigation links for all available landing pages</li>
+                                    <li>Added a Work in progress 🚧 page (not for development or testing)</li>
+
+                                </ul>
+                            </div>
+                        </details>
+                    </td>
+                    <td class="govuk-table__cell">
+                        <strong class="govuk-tag govuk-tag--green">
+                            Completed
+                        </strong>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <!-- Right side pannel - UCD team info -->
+    <br />
+    <div class="govuk-grid-column-one-third">
+        <aside class="govuk-prototype-kit-common-templates-related-items" role="complementary">
+            <!-- UCD team info -->
+            <h3 class="govuk-heading-s" id="subsection-title">
+                Help and support
+            </h3>
+            <p class="govuk-body"> If you have any questions or concerns, please contact any member of the UCD
+                Refinement Squad.
+            </p>
+            <p class="govuk-body"> We’re happy to assist you!</p>
+
+
+            <!-- Section break -->
+            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+            <!-- Template page -->
+            <Div>
+                <p class="govuk-body">Template pages used across FDS journeys</p>
+                <ul class="govuk-list govuk-list--bullet">
+                    <li><a href="/temp1.html">Single Grid Layout</a></li>
+                    <li><a href="/temp2.html">Multi Grid Layout</a></li>
+                </ul>
+            </Div>
+        </aside>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const selectElement = document.getElementById("ver-name");
+        const resetButton = document.getElementById("reset-button");
+        const noResultsMessage = document.getElementById("no-results-message");
+        const tableRows = document.querySelectorAll(".govuk-table__body .govuk-table__row");
+
+        // Identify the first row dynamically
+        const firstRow = tableRows[0];
+        const firstRowId = firstRow ? firstRow.id : null;
+
+        // Show only the first row on initial load or reset
+        function resetView() {
+            tableRows.forEach(row => {
+                row.style.display = row.id === firstRowId ? "table-row" : "none";
+                row.style.backgroundColor = "";
+            });
+            selectElement.value = "";
+            noResultsMessage.style.display = "none";
+        }
+
+        // Show only the selected version row
+        function showSelectedVersion(version) {
+            const targetId = "v" + version.trim();
+            let matchFound = false;
+
+            tableRows.forEach(row => {
+                if (row.id === targetId) {
+                    row.style.display = "table-row";
+                    row.scrollIntoView({ behavior: "smooth", block: "start" });
+                    row.style.backgroundColor = "#FFDD0033";
+                    setTimeout(() => {
+                        row.style.backgroundColor = "";
+                    }, 3000);
+                    matchFound = true;
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        }
+
+        // Handle select change
+        selectElement.addEventListener("change", function () {
+            const selectedValue = selectElement.value;
+            if (selectedValue) {
+                showSelectedVersion(selectedValue);
+            } else {
+                resetView();
+            }
+        });
+
+        // Handle reset
+        resetButton.addEventListener("click", resetView);
+
+        // Initial state
+        resetView();
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+Manage a Template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+
+{{ govukBackLink({
+text: "Back",
+href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+
+    <h1 class="govuk-heading-l">
+      <span class="govuk-caption-l">Templates</span>
+      Manage a template
+    </h1>
+
+    {% include "includes/templateDetails.html" %}
+    <p class="govuk-body govuk-!-margin-top-6 govuk-!-margin-bottom-6">
+      <span class="govuk-tag govuk-tag--grey">v0.3 Draft</span>
+    </p>
+    <p class="govuk-body govuk-!-margin-bottom-6">
+      <a href="templatesVersionInProgress.html" class="govuk-link">View version history</a>
+    </p>
+    
+<details class="govuk-details">
+      <summary class="govuk-details__summary">
+        <span class="govuk-details__summary-text">
+            Template description        </span>
+      </summary>
+      <div class="govuk-details__text">
+       <p class="govuk-body">
+      {{ data['descChar'] or data['editDescription'] }}
+    </p>
+    <p class="govuk-body"> <a href="editTemplatesDescription.html" class="govuk-link">Edit description</a>
+    </p>
+      </div>
+    </details>
+  <!-- </div>
+  <div class="govuk-grid-column-two-thirds"> -->
+    <h3 class="govuk-heading-m govuk-!-margin-top-6" for="template-image">
+      Funding line structure
+    </h3>
+    <div id="funding-line-structure-diagram" class="govuk-!-margin-bottom-6"
+       style="border: 1px solid #8eb8dc; padding: 40px;  background: #f4f8fb;">
+      <img src="/public/images/fundingLineStructure.png" alt="Funding line structure diagram"
+        style="max-width: 30%; height: auto;">
+    </div>
+
+    <div class="govuk-button-group">
+      <a href="editFundingLineStructure.html" type="submit" class="govuk-button govuk-button--secondary"
+        data-module="govuk-button">Edit</a>
+      <a href="publishTemplate.html" class="govuk-button govuk-button--secondary" data-module="govuk-button">Publish
+        </a>
+      <a href='#' download="Template-1619-AY-2526-0-2.json" class="govuk-button govuk-button--secondary"
+        data-module="govuk-button">Export </a>
+      <a href="cloneTemplate.html" type="submit" class="govuk-button govuk-button--secondary"
+        data-module="govuk-button">Clone
+        </a>
+    </div>
+  <!-- </div> -->
+</div>
+{% endblock %}

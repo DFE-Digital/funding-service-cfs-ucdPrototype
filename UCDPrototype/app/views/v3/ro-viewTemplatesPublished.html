@@ -1,0 +1,62 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+Manage a template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+
+{{ govukBackLink({
+text: "Back",
+href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% include "includes/ReadOnly.html" %}
+
+    <h1 class="govuk-heading-l">
+      <span class="govuk-caption-l">Templates</span>
+      View a template
+    </h1>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-6 govuk-!-margin-bottom-6">
+      Template name: 16 - 19 AY-2324
+    </h2>
+
+    <p class="govuk-body govuk-!-margin-top-6 govuk-!-margin-bottom-6">
+      <span class="govuk-tag govuk-tag--green">v1.0 Published</span>
+    </p>
+    <p class="govuk-body govuk-!-margin-bottom-6">
+      <a href="#" class="govuk-link">View version history</a>
+    </p>
+    <p class="govuk-body">
+      <strong class="govuk-!-font-size-24">Template description</strong><br>
+      This is the initial draft template for the 16-19 AY-2324 funding year.
+    </p>
+
+    <h3 class="govuk-heading-m govuk-!-margin-top-6" for="template-image">
+      Funding line structure
+    </h3>
+    <p class="govuk-body govuk-!-margin-bottom-4">
+      <a href="ro-viewFundingLineStructure.html" class="govuk-link">View funding line structure</a>
+    </p>
+    <div class="govuk-form-group govuk-!-margin-bottom-6">
+      <div id="funding-line-structure-diagram" style="border: 2px dashed #b1b4b6; padding: 20px;  background: #f3f2f1;">
+        <img src="/public/images/fundinglinetree.png" alt="Funding line structure diagram"
+          style="max-width: 40%; height: auto;">
+      </div>
+    </div>
+
+    <p class="govuk-body">
+      <strong class="govuk-!-font-size-24">Publish note</strong><br>
+      This is the publish note for this template version.
+    </p>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+  View results – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <!-- View results heading -->
+      <h1 class="govuk-heading-l">
+        View results
+      </h1>
+      <!-- View results body -->
+      <p class="govuk-body">View calculation results for providers and specifications.​​</p>
+
+      <div class="govuk-!-padding-top-4"></div>
+      
+            <!-- View provider results​​ heading -->
+            <div class="dfe-grid-container">
+              <div class="dfe-card">
+                  <div class="dfe-card-container">
+                    <h2 class="govuk-heading-m">
+                        <a href="#" class="govuk-link govuk-link--no-visited-state dfe-card-link--header">View provider results​</a>
+                    </h2>
+                    <p>View calculation results for a provider.​</p>
+                  </div>
+              </div>
+            <!-- View specification results​​ heading -->
+
+              <div class="dfe-card">
+                  <div class="dfe-card-container">
+                    <h2 class="govuk-heading-m">
+                        <a href="#" class="govuk-link govuk-link--no-visited-state dfe-card-link--header">View specification results​</a>
+                    </h2>
+                    <p>View specification results​.</p>
+                  </div>
+              </div>
+          </div>
+    </div>
+  </div>
+
+{% endblock %}

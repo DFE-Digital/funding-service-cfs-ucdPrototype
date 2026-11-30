@@ -1,0 +1,6 @@
+2025-05-15T13:53:27.642Z
+cwd: C:\SkillFundingAgencyDesign\CalculateFunding-UCDPrototype\UCDPrototype
+package: govuk-prototype-kit@13.16.2
+argv: C:\Program Files\nodejs\node.exe ~\AppData\Roaming\npm-cache\_npx\4260\node_modules\govuk-prototype-kit\bin\cli migrate
+Started [Check migration is being applied to a pre v13 prototype]
+Failed [Check migration is being applied to a pre v13 prototype]

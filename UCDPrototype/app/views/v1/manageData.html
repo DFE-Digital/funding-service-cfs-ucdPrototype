@@ -1,0 +1,78 @@
+{% extends "layouts/v1.html" %}
+
+{% block pageTitle %}
+  Manage data – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <!-- Manage data heading -->
+      <h1 class="govuk-heading-l">
+        Manage data
+      </h1>
+      <!-- Manage data body -->
+      <p class="govuk-body">Create and manage existing data source files.​</p>
+
+      <div class="govuk-!-padding-top-4"></div>
+      
+      <!-- Manage data source files​ heading -->
+      <h2 class="govuk-heading-m">
+        <a class="govuk-link" href="workInProgress">Manage data source files​</a>
+      </h2>
+      <!-- Manage data source files​ body -->
+      <p class="govuk-body">Upload new or updated data source files.​​</p>
+
+      <!-- Section break -->
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+      <!-- Map data sources​ heading -->
+      <h2 class="govuk-heading-m">
+        <a class="govuk-link" href="workInProgress">Map data sources​​</a>
+      </h2>
+      <!-- Map data sources​​ body -->
+      <p class="govuk-body">Select the data source file a dataset uses for a specification.​​​</p>
+
+      <!-- Section break -->
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+      <!-- Download data schemas​​​ heading -->
+      <h2 class="govuk-heading-m">
+        <a class="govuk-link" href="workInProgress">Download data schemas​​</a>
+      </h2>
+      <!-- Download data schemas​​​ body -->
+      <p class="govuk-body">Download the data schemas for data source files and datasets.​​​​</p>
+
+      <!-- Section break -->
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+      <!-- Manage SQL data​​​ heading -->
+      <h2 class="govuk-heading-m">
+        <a class="govuk-link" href="workInProgress">Manage SQL data​​</a>
+      </h2>
+      <!-- Manage SQL data​​​ body -->
+      <p class="govuk-body">Update or create SQL data.​​</p>
+
+      <!-- Section break -->
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+      <!-- Access funding and profiling files​​​ heading -->
+      <h2 class="govuk-heading-m">
+        <a class="govuk-link" href="workInProgress">Access funding and profiling files​​</a>
+      </h2>
+      <!-- Access funding and profiling files​​​​ body -->
+      <p class="govuk-body">Download the funding and profiling configuration files.​​​​​</p>
+
+    </div>
+  </div>
+
+{% endblock %}

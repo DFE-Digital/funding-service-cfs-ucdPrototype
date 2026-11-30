@@ -1,0 +1,44 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+Manage funding line structure – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+
+{{ govukBackLink({
+text: "Back",
+href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      
+        
+        <div class="govuk-form-group govuk-!-margin-top-8">
+            <h2 class="govuk-label-wrapper">
+                <label class="govuk-label govuk-label--m" for="fs-calcs">
+                    Find a funding line or calculation
+                </label>
+            </h2>
+            <!-- hint text -->
+            <div id="fs-hint3" class="govuk-hint" for="fscalcs">
+                Start typing to show options
+            </div>
+            <!-- autocomplete & select (include function) -->
+            <select class="govuk-select" id="fs-calcs" name="fscalcs" aria-labelledby="fs-hint3">
+                {% include "includes/fundingCalculation.html" %}
+            </select>
+        </div>
+    </div>
+</div>
+<link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.js"></script>
+
+{% endblock %}

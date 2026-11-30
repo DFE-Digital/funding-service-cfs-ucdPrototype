@@ -1,0 +1,199 @@
+{% extends "layouts/v1.html" %}
+
+{% block pageTitle %}
+  Startnow – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+<!-- This is the startnow page header -->
+{% from 'node_modules/dfe-frontend/packages/components/header/macro.njk' import header %}
+{% block header %}
+  {% include "includes/headerIndex&Startnow.html" %}
+{% endblock %}
+
+{% block beforeContent %}
+  {% include "includes/phaseBanner.html" %}
+{% endblock %}
+
+<!-- Cookie banner UI and interaction -->
+{% block bodyStart %}
+  <!-- Cookie banner content -->
+  <div id="cookielayout" class="govuk-cookie-banner" data-nosnippet role="region" aria-label="Cookies on [name of service]">
+    <div id="contentmessage" class="govuk-cookie-banner__message govuk-width-container">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          <h2 class="govuk-cookie-banner__heading govuk-heading-m">
+            Cookies on {{ serviceName }}
+          </h2>
+          <div class="govuk-cookie-banner__content">
+            <p class="govuk-body">We use some essential cookies to make this service work.</p>
+            <p class="govuk-body">We’d also like to use analytics cookies so we can understand how you use the service and make improvements.</p>
+          </div>
+        </div>
+      </div>
+      <div class="govuk-button-group">
+        <button type="button" class="govuk-button" data-module="govuk-button" data-action="accept">
+          Accept analytics cookies
+        </button>
+        <button type="button" class="govuk-button" data-module="govuk-button" data-action="reject">
+          Reject analytics cookies
+        </button>
+        <a class="govuk-link" href="cookies.html">View cookies</a>
+      </div>
+    </div>
+    <!-- Cookie banner accept message -->
+    <div class="govuk-cookie-banner__message govuk-width-container" role="alert" hidden data-message="accept">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          <div class="govuk-cookie-banner__content">
+            <p class="govuk-body">You’ve accepted analytics cookies. You can <a class="govuk-link" href="cookies.html">change your cookie settings</a> at any time.</p>
+          </div>
+        </div>
+      </div>
+      <div class="govuk-button-group">
+        <button type="button" class="govuk-button" data-module="govuk-button" data-action="hide">
+          Hide cookie message
+        </button>
+      </div>
+    </div>
+    <!-- Cookie banner reject message -->
+    <div class="govuk-cookie-banner__message govuk-width-container" role="alert" hidden data-message="reject">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          <div class="govuk-cookie-banner__content">
+            <p class="govuk-body">You’ve rejected analytics cookies. You can <a class="govuk-link" href="cookies.html">change your cookie settings</a> at any time.</p>
+          </div>
+        </div>
+      </div>
+      <div class="govuk-button-group">
+        <button type="button" class="govuk-button" data-module="govuk-button" data-action="hide">
+          Hide cookie message
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cookie banner interaction -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Initialize GOV.UK Frontend components
+      window.GOVUKFrontend.initAll();
+
+      // Get the buttons
+      const acceptButton = document.querySelector('button[data-action="accept"]');
+      const rejectButton = document.querySelector('button[data-action="reject"]');
+      const hideButtons = document.querySelectorAll('button[data-action="hide"]');
+
+      // Get the messages
+      const acceptMessage = document.querySelector('div[data-message="accept"]');
+      const rejectMessage = document.querySelector('div[data-message="reject"]');
+
+      // Show the cookie banner if no decision has been made
+      if (!localStorage.getItem('cookiesAccepted') && !localStorage.getItem('cookiesRejected')) {
+        document.querySelector('.govuk-cookie-banner').removeAttribute('hidden');
+      }
+
+      // Show accept message and hide others
+      acceptButton.addEventListener('click', function() {
+        document.getElementById('contentmessage').style.display = 'none';
+        acceptMessage.removeAttribute('hidden');
+        rejectMessage.setAttribute('hidden', 'true');
+        localStorage.setItem('cookiesAccepted', 'true');
+        localStorage.removeItem('cookiesRejected');
+      });
+
+      // Show reject message and hide others
+      rejectButton.addEventListener('click', function() {
+        document.getElementById('contentmessage').style.display = 'none';
+        rejectMessage.removeAttribute('hidden');
+        acceptMessage.setAttribute('hidden', 'true');
+        localStorage.setItem('cookiesRejected', 'true');
+        localStorage.removeItem('cookiesAccepted');
+      });
+
+      // Hide messages
+      hideButtons.forEach(function(button) {
+        button.addEventListener('click', function() {
+          document.getElementById('cookielayout').style.display = 'none';
+          acceptMessage.setAttribute('hidden', 'true');
+          rejectMessage.setAttribute('hidden', 'true');
+        });
+      });
+    });
+  </script>
+
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <!-- Service heading -->
+      <h1 class="govuk-heading-xl">
+        Calculate Funding Service (CFS)
+      </h1>
+      <!-- Service body -->
+      <p class="govuk-body">
+        Only colleagues with the appropriate training and authorisation should use CFS. Speak to your line manager if you need clarification about authorisation and training.
+      </p>
+
+      <!-- Sub heading - Calculation -->
+      <h2 class="govuk-heading-m">
+        Calculation
+      </h2>
+      <!-- Calculation body -->
+      <p class="govuk-body">
+        If you are writing or approving calculations in CFS, you must have the relevant Visual Basic (VB) skills. VB skills are not required if you do not perform these tasks.​
+      </p>
+
+      <!-- Sub heading - Data source and datasets -->
+      <h2 class="govuk-heading-m">
+        Data source and datasets
+      </h2>
+      <!-- Data source and datasets body -->
+      <p class="govuk-body">You must:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>
+          only upload a data source file if the data and schema are correct and relevant.​
+        </li>
+        <li>
+          only map a data source file to a dataset for a specification if the data schema and data source file version are correct.​
+        </li>
+      </ul>
+
+      <!-- Sub heading - Approve and release funding -->
+      <h2 class="govuk-heading-m">
+        Approving and releasing funding​
+      </h2>
+      <!-- Approve and release funding body -->
+      <p class="govuk-body">Only colleagues with the appropriate authority can:​</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>
+          approve calculations, specifications and funding in CFS​
+        </li>
+        <li>
+          release funding from CFS to other services for publishing, contracting and payment.​
+        </li>
+      </ul>
+
+      <!-- Sub heading - Confirmation -->
+      <h2 class="govuk-heading-m">
+        Confirmation
+      </h2>
+      <!-- Confirmation body -->
+      <p class="govuk-body">
+        By proceeding you confirm that you meet the required Funding Service standards and are authorised to use CFS.​
+      </p>
+
+      <!-- Start now button -->
+      {% from "govuk/components/button/macro.njk" import govukButton %}
+      {{ govukButton({
+        text: "Start now",
+        href: "CFSHome",
+        isStartButton: true
+      }) }}
+
+    </div>
+  </div>
+
+{% endblock %}

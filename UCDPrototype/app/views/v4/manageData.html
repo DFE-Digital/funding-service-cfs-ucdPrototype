@@ -1,0 +1,86 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+  Manage data – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+          <!-- Manage data heading -->
+          <h1 class="govuk-heading-l">
+            Manage data
+          </h1>
+          <!-- Manage data body -->
+          <p class="govuk-body">Create and manage existing data source files.​</p>
+
+          <div class="govuk-!-padding-top-4"></div>
+          
+          <!-- Manage data source files​  -->
+        
+          <div class="dfe-grid-container">
+            <div class="dfe-card">
+                <div class="dfe-card-container">
+                  <h2 class="govuk-heading-m">
+                      <a href="#" class="govuk-link govuk-link--no-visited-state dfe-card-link--header">Manage data source files​</a>
+                  </h2>
+                  <p>Upload new or updated data source files.​</p>
+                </div>
+            </div>
+          <!-- Map data sources​ -->
+
+            <div class="dfe-card">
+                <div class="dfe-card-container">
+                  <h2 class="govuk-heading-m">
+                      <a href="#" class="govuk-link govuk-link--no-visited-state dfe-card-link--header">Map data sources​</a>
+                  </h2>
+                  <p>Select the data source file a dataset uses for a specification.​</p>
+                </div>
+            </div>
+          <!-- Download data schemas​​​  -->
+
+            <div class="dfe-card">
+              <div class="dfe-card-container">
+                <h2 class="govuk-heading-m">
+                    <a href="#" class="govuk-link govuk-link--no-visited-state dfe-card-link--header">Download data schemas​</a>
+                </h2>
+                <p>Download the data schemas for data source files and datasets.​</p>
+              </div>
+          </div>
+
+          <!-- Manage SQL data​​​  -->
+
+          <div class="dfe-card">
+            <div class="dfe-card-container">
+              <h2 class="govuk-heading-m">
+                  <a href="#" class="govuk-link govuk-link--no-visited-state dfe-card-link--header">Manage SQL data​</a>
+              </h2>
+              <p>Update or create SQL data.​</p>
+            </div>
+        </div>
+            <!-- Access funding and profiling files​​​  -->
+    
+        <div class="dfe-card">
+          <div class="dfe-card-container">
+            <h2 class="govuk-heading-m">
+                <a href="#" class="govuk-link govuk-link--no-visited-state dfe-card-link--header">Access funding and profiling files​</a>
+            </h2>
+            <p>Download the funding and profiling configuration files.​</p>
+          </div>
+        </div>
+      </div>
+</div>
+</div>
+
+{% endblock %}

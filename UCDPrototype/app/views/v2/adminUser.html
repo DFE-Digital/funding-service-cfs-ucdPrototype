@@ -1,0 +1,74 @@
+{% extends "layouts/v2.html" %}
+
+{% block pageTitle %}
+  View or change a user’s permissions – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+  {{ govukBackLink({
+  text: "Back",
+  href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+<!-- grid-two-third -->
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    
+    <!-- body start -->
+        <form class="form" action="" method="post">
+        <h1 class="govuk-heading-l">
+            View or change a user’s permissions
+        </h1>
+            
+             <div class="govuk-form-group">
+                <h2 class="govuk-label-wrapper">
+                    <label class="govuk-label govuk-label--m" for="fp-name">
+                       Select a user
+                    </label>
+                </h2>
+                <!-- hint text -->
+                <div id="fp-hint" class="govuk-hint" for="fpName">
+                   Start typing to select from a list of current CFS users. 
+                </div>
+                <!-- autocomplete & select (include function) -->
+                <select class="govuk-select" id="fp-name" name="fpName" aria-labelledby="fp-hint">
+                    {% include "includes/fundingUserList.html" %}
+                </select>
+            </div>
+
+
+            <div class="govuk-form-group"id ="fsNameGroup">
+                <h2 class="govuk-label-wrapper">
+                    <label class="govuk-label govuk-label--m" for="fs-name">
+                    Select a funding stream
+                    </label>
+                </h2>
+                <!-- hint text -->
+                <div id="fs-hint" class="govuk-hint" for="fsName">
+                   Start typing to select a funding stream you administer.
+                </div>
+                <!-- autocomplete & select (include function) -->
+                <select class="govuk-select" id="fs-name" name="fsName" aria-labelledby="fs-hint">
+                {% include "includes/fundingStreamList.html" %}
+                </select>
+            </div>
+        
+        <!-- button -->
+        <button type="submit" class="govuk-button" data-module="govuk-button" id="checkBtn">
+            Go to permissions
+        </button>
+        </form>
+    <!-- body end -->
+
+     </div>
+</div>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.js"></script>
+
+
+{% endblock %}

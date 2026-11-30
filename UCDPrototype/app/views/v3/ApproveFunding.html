@@ -1,0 +1,39 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+Manage funding – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+
+{{ govukBackLink({
+text: "Back",
+href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <p class="govuk-body">This page is only to show the old and new link content for reprofiling batch of providers
+    </p>
+    <ul class="govuk-list govuk-list--spaced">
+      <li>
+        <a class="govuk-link" href="reprofilingBatchProviders.html">(NEW) Rule based reprofiling batch of providers</a>
+      </li>
+      <li>
+        <a class="govuk-link" href="#">(OLD) Reprofile a batch of providers</a>
+      </li>
+    </ul>
+
+    <strong class="govuk-tag govuk-tag--red" style="margin-top: 1em;">
+          Not for development - only for content check
+        </strong>
+
+  </div>
+</div>
+
+{% endblock %}

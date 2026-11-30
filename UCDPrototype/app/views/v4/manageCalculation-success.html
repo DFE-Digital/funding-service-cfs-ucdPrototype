@@ -1,0 +1,250 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+Manage funding line – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+
+{{ govukBackLink({
+text: "Back",
+href: "templatesDraft.html"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <!--Success notification-->
+    <div class="govuk-notification-banner govuk-notification-banner--success" role="alert"
+      aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner" id="success-banner">
+      <div class="govuk-notification-banner__header">
+        <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">
+          Success
+        </h2>
+      </div>
+      <div class="govuk-notification-banner__content">
+        <h3 class="govuk-notification-banner__heading">
+          Calculation cloned: Calculation 2 </h3>
+      </div>
+    </div>
+
+    <h1 class="govuk-heading-l">
+      <span class="govuk-caption-l">Templates</span>
+      Manage a calculation
+    </h1>
+
+    {% include "includes/templateDetails.html" %}
+    <p class="govuk-body govuk-!-margin-top-6 govuk-!-margin-bottom-6">
+      <span class="govuk-tag govuk-tag--grey">v0.1 Draft</span>
+    </p>
+    <div class="govuk-form-group">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="event-name">
+          Calculation name
+        </label>
+      </h2>
+      <input class="govuk-input govuk-!-width-two-thirds" id="event-name" name="eventName" type="text"
+        value="Calculation 2">
+    </div>
+    <div class="govuk-form-group">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="event-name1">
+          Calculation ID
+        </label>
+      </h2>
+      <input class="govuk-input govuk-!-width-one-quarter" id="event-name1" name="eventName1" type="text" value="2">
+    </div>
+    <div class="govuk-form-group">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="event-name2">
+          Formula text (optional)
+        </label>
+      </h2>
+      <input class="govuk-input govuk-!-width-one-quarter" id="event-name2" name="eventName2" type="text" value="">
+    </div>
+    <div class="govuk-form-group">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="event-name3">
+          Aggregation type
+        </label>
+      </h2>
+      <input class="govuk-input govuk-!-width-one-quarter" id="event-name3" name="eventName3" type="text" value="FL001">
+    </div>
+    <div class="govuk-form-group">
+      <fieldset class="govuk-fieldset" aria-describedby="contact-hint">
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+          <h2 class="govuk-fieldset__heading">
+            Calculation type
+          </h2>
+        </legend>
+        <div id="contact-hint" class="govuk-hint">
+          Select one option
+        </div>
+        <div class="govuk-radios" data-module="govuk-radios">
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="contact" name="contact" type="radio" value="email" checked
+              data-aria-controls="conditional-contact">
+            <label class="govuk-label govuk-radios__label" for="contact">
+              Cash
+            </label>
+          </div>
+          <div class="govuk-radios__conditional" id="conditional-contact">
+            <div class="govuk-form-group">
+              <label class="govuk-label" for="value-type-currency">
+                Value type
+
+              </label>
+
+              <div class="govuk-radios govuk-radios--small" data-module="govuk-radios">
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="value-type-currency" name="valueType" type="radio"
+                    value="currency">
+                  <label class="govuk-label govuk-radios__label" for="value-type-currency">
+                    Currency
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="contact-2" name="contact" type="radio" value="adjustments"
+              data-aria-controls="conditional-contact-2">
+            <label class="govuk-label govuk-radios__label" for="contact-2">
+              Adjustments
+            </label>
+          </div>
+          <div class="govuk-radios__conditional govuk-radios__conditional--hidden" id="conditional-contact-2">
+            <div class="govuk-form-group">
+              <label class="govuk-label" for="adjustments-value">
+                Adjustment value
+              </label>
+              <input class="govuk-input govuk-!-width-one-third" id="adjustments-value" name="adjustmentsValue" type="text">
+            </div>
+          </div>
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="contact-3" name="contact" type="radio" value="rate"
+              data-aria-controls="conditional-contact-3">
+            <label class="govuk-label govuk-radios__label" for="contact-3">
+              Rate
+            </label>
+          </div>
+          <div class="govuk-radios__conditional govuk-radios__conditional--hidden" id="conditional-contact-3">
+            <div class="govuk-form-group">
+              <label class="govuk-label" for="rate-value">
+                Rate value
+              </label>
+              <input class="govuk-input govuk-!-width-one-third" id="rate-value" name="rateValue" type="text">
+            </div>
+          </div>
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="contact-4" name="contact" type="radio" value="pupil-number"
+              data-aria-controls="conditional-contact-4">
+            <label class="govuk-label govuk-radios__label" for="contact-4">
+              Pupil number
+            </label>
+          </div>
+          <div class="govuk-radios__conditional govuk-radios__conditional--hidden" id="conditional-contact-4">
+            <div class="govuk-form-group">
+              <label class="govuk-label" for="pupil-number-value">
+                Pupil number value
+              </label>
+              <input class="govuk-input govuk-!-width-one-third" id="pupil-number-value" name="pupilNumberValue" type="number">
+            </div>
+          </div>
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="contact-5" name="contact" type="radio" value="number"
+              data-aria-controls="conditional-contact-5">
+            <label class="govuk-label govuk-radios__label" for="contact-5">
+              Number
+            </label>
+          </div>
+          <div class="govuk-radios__conditional govuk-radios__conditional--hidden" id="conditional-contact-5">
+            <div class="govuk-form-group">
+              <label class="govuk-label" for="number-value">
+                Number value
+              </label>
+              <input class="govuk-input govuk-!-width-one-third" id="number-value" name="numberValue" type="number">
+            </div>
+          </div>
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="contact-6" name="contact" type="radio" value="weighting"
+              data-aria-controls="conditional-contact-6">
+            <label class="govuk-label govuk-radios__label" for="contact-6">
+              Weighting
+            </label>
+          </div>
+          <div class="govuk-radios__conditional govuk-radios__conditional--hidden" id="conditional-contact-6">
+            <div class="govuk-form-group">
+              <label class="govuk-label" for="weighting-value">
+                Weighting value
+              </label>
+              <input class="govuk-input govuk-!-width-one-third" id="weighting-value" name="weightingValue" type="number">
+            </div>
+          </div>
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="contact-7" name="contact" type="radio" value="boolean"
+              data-aria-controls="conditional-contact-7">
+            <label class="govuk-label govuk-radios__label" for="contact-7">
+              Boolean
+            </label>
+          </div>
+          <div class="govuk-radios__conditional govuk-radios__conditional--hidden" id="conditional-contact-7">
+            <div class="govuk-form-group">
+              <fieldset class="govuk-fieldset">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+                  <label class="govuk-label" for="boolean-value">
+                    Boolean value
+                  </label>
+                </legend>
+                <div class="govuk-radios govuk-radios--small" data-module="govuk-radios">
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="boolean-true" name="booleanValue" type="radio" value="true">
+                    <label class="govuk-label govuk-radios__label" for="boolean-true">
+                      True
+                    </label>
+                  </div>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="boolean-false" name="booleanValue" type="radio" value="false">
+                    <label class="govuk-label govuk-radios__label" for="boolean-false">
+                      False
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="contact-8" name="contact" type="radio" value="enum"
+              data-aria-controls="conditional-contact-8">
+            <label class="govuk-label govuk-radios__label" for="contact-8">
+              Enum
+            </label>
+          </div>
+          <div class="govuk-radios__conditional govuk-radios__conditional--hidden" id="conditional-contact-8">
+            <div class="govuk-form-group">
+              <label class="govuk-label" for="enum-value">
+                Enum value
+              </label>
+              <input class="govuk-input govuk-!-width-one-third" id="enum-value" name="enumValue" type="text">
+            </div>
+          </div>
+        </div>
+      </fieldset>
+    </div>
+    <div class="govuk-button-group">
+      <button type="submit" id="saveButton" class="govuk-button" data-module="govuk-button">Save</button>
+      <!-- <a href="manageCalculation-clone.html" type="submit" class="govuk-button govuk-button--secondary"
+        data-module="govuk-button ">Clone </a> -->
+
+      <a href="deleteCalculation.html" type="submit" class="govuk-button govuk-button--warning"
+        data-module="govuk-button ">Delete </a>
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}

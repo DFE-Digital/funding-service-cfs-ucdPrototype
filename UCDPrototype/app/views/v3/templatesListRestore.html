@@ -1,0 +1,740 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+Template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+{{ govukBackLink({
+text: "Back",
+href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+<!-- grid-two-third -->
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <!-- body start -->
+    <form class="form" action="" method="post">
+      <h1 class="govuk-heading-l">
+        Templates
+      </h1>
+      <!-- Home body -->
+      <p class="govuk-body">View existing funding templates, edit funding lines and create new templates.</p>
+
+      <!-- button -->
+      <a href="createTemplate.html" class="govuk-button" data-module="govuk-button" id="checkBtn1">
+        Create a template
+      </a>
+    </form>
+    <!-- body end -->
+  </div>
+</div>
+<!-- The MOJ filter component does not include a show/hide button by default.
+    To add a show/hide toggle, you need to implement it yourself. 
+    Example below adds a button to toggle filter visibility. -->
+
+<div class="moj-action-bar govuk-!-margin-top-6">
+  <div class="govuk-form-group">
+    <form id="ukprn-search-form">
+      <label class="govuk-label" for="search">
+        Find a template to view or edit
+      </label>
+      <input class="govuk-input" id="search" name="search" type="text" style=" display: inline-block; width: 50%;">
+      <button class="govuk-button button-color" type="submit" style=" margin-left: 5px; display: inline-block;">
+        Search
+      </button>
+      <button class="govuk-button govuk-button--secondary" type="button" id="toggle-filters" aria-expanded="false"
+        aria-controls="filters-panel" style="margin-left: 15px; vertical-align: top; display: inline-block;">
+        Show filters
+      </button>
+    </form>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var toggleBtn = document.getElementById('toggle-filters');
+      var filterPanel = document.querySelector('.moj-filter-layout__filter');
+      var expanded = false;
+      // Hide filter panel initially
+      filterPanel.style.display = 'none';
+      toggleBtn.addEventListener('click', function () {
+        expanded = !expanded;
+        filterPanel.style.display = expanded ? '' : 'none';
+        toggleBtn.textContent = expanded ? 'Hide filters' : 'Show filters';
+        toggleBtn.setAttribute('aria-expanded', expanded);
+      });
+    });
+  </script>
+</div>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <div class="moj-filter-layout">
+
+      <div class="moj-filter-layout__filter">
+
+        <div class="moj-filter" data-module="moj-filter">
+
+          <div class="moj-filter__header">
+
+            <div class="moj-filter__header-title">
+              <h2 class="govuk-heading-m">Filters</h2>
+            </div>
+
+            <div class="moj-filter__header-action">
+
+            </div>
+
+          </div>
+
+          <div class="moj-filter__content">
+
+            <div class="moj-filter__selected">
+
+              <div class="moj-filter__selected-heading">
+
+                <div class="moj-filter__heading-title">
+                  <h2 class="govuk-heading-m">Selected filters</h2>
+                </div>
+
+                <div class="moj-filter__heading-action">
+                  <p><a class="govuk-link govuk-link--no-visited-state" href="">Clear filters</a></p>
+                </div>
+
+              </div>
+
+
+            </div>
+            <!-- <div class="moj-filter__options"> -->
+            <div class="govuk-accordion govuk-!-padding-top-2" data-module="govuk-accordion" id="accordion-default">
+              <div class="govuk-accordion__section">
+                <div class="govuk-accordion__section-header">
+                  <h2 class="govuk-accordion__section-heading ">
+                    <span class="govuk-accordion__section-button govuk-!-padding-left-4 govuk-!-padding-top-4"
+                      id="accordion-default-heading-1"> Funding stream
+                      <p class="govuk-body-s govuk-!-margin-bottom-4 govuk-!-padding-top-4">0 Selected
+                      </p>
+                    </span>
+                  </h2>
+                </div>
+                <div id="accordion-default-content-1" class="govuk-accordion__section-content">
+                  <div class="govuk-form-group govuk-!-padding-left-4">
+                    <div class="govuk-form-group filterSearch"><label id="label-search" class="govuk-label filterLabel"
+                        for="search-option">Search for funding
+                        stream</label>
+                      <input class="govuk-input filterSearchInput govuk-!-margin-bottom-2" id="search-option"
+                        aria-labelledby="label-search" autocomplete="off" name="searchBox" type="text"
+                        style="width:94%;">
+                    </div>
+                    <fieldset class="govuk-fieldset">
+
+                      <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+                      </legend>
+
+                      <div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">
+
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="type" name="type" type="checkbox" value="1">
+                          <label class="govuk-label govuk-checkboxes__label" for="type">
+                            1619AO AY-2425 (2)
+                          </label>
+
+                        </div>
+
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="type-2" name="type" type="checkbox" value="2">
+                          <label class="govuk-label govuk-checkboxes__label" for="type-2">
+                            NMSS AY-2526 (2)
+                          </label>
+
+                        </div>
+
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="type-3" name="type" type="checkbox" value="3">
+                          <label class="govuk-label govuk-checkboxes__label" for="type-3">
+                            GAG AC-2526 (1)
+                          </label>
+
+                        </div>
+
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="type-4" name="type" type="checkbox" value="4">
+                          <label class="govuk-label govuk-checkboxes__label" for="type-4">
+                            PSG AY-1 (1)
+                          </label>
+                        </div>
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="type-5" name="type" type="checkbox" value="5">
+                          <label class="govuk-label govuk-checkboxes__label" for="type-5">
+                            RPA AC-2527 (2)
+                          </label>
+                        </div>
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="type-6" name="type" type="checkbox" value="6">
+                          <label class="govuk-label govuk-checkboxes__label" for="type-6">
+                            NLG AS-2526 (1)
+                          </label>
+                        </div>
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="type-7" name="type" type="checkbox" value="7">
+                          <label class="govuk-label govuk-checkboxes__label" for="type-7">
+                            LAREC FY-2526 (1)
+                          </label>
+                        </div>
+
+                      </div>
+
+                    </fieldset>
+
+                  </div>
+                </div>
+              </div>
+              <div class="govuk-accordion__section">
+                <div class="govuk-accordion__section-header">
+                  <h2 class="govuk-accordion__section-heading">
+                    <span class="govuk-accordion__section-button govuk-!-padding-left-4 govuk-!-padding-top-4"
+                      id="accordion-default-heading-1">
+                      Funding period <p class="govuk-body-s govuk-!-margin-bottom-4 govuk-!-padding-top-4">0 Selected
+                      </p>
+                    </span>
+                    </span>
+                    </span>
+                  </h2>
+                </div>
+                <div id="accordion-default-content-2" class="govuk-accordion__section-content">
+                  <div class="govuk-form-group govuk-!-padding-left-4">
+                    <div class="govuk-form-group filterSearch"><label id="label-search2" class="govuk-label filterLabel"
+                        for="search-option2">Search for funding
+                        period</label>
+                      <input class="govuk-input filterSearchInput govuk-!-margin-bottom-2" style="width:94%;"
+                        id="search-option2" aria-labelledby="label-search2" autocomplete="off" name="searchBox"
+                        type="text">
+                    </div>
+                    <fieldset class="govuk-fieldset">
+
+                      <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+
+                      </legend>
+
+                      <div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">
+
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="status-1" name="status" type="checkbox" value="1">
+                          <label class="govuk-label govuk-checkboxes__label" for="status-1">
+                            Academies and Schools Year 2025-26 (5)
+                          </label>
+
+                        </div>
+
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="status-5" name="status" type="checkbox" value="5">
+                          <label class="govuk-label govuk-checkboxes__label" for="status-5">
+                            Academies and Schools Year 2024-25 (12)
+                          </label>
+                        </div>
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="status-6" name="status" type="checkbox" value="6">
+                          <label class="govuk-label govuk-checkboxes__label" for="status-6">
+                            Academies and Schools Year 2022-23 (12)
+                          </label>
+                        </div>
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="status-7" name="status" type="checkbox" value="7">
+                          <label class="govuk-label govuk-checkboxes__label" for="status-7">
+                            Academies and Schools Year 2022-23 (12)
+                          </label>
+                        </div>
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="status-8" name="status" type="checkbox" value="8">
+                          <label class="govuk-label govuk-checkboxes__label" for="status-8">
+                            Academies and Schools Year 2022-23 (12)
+                          </label>
+                        </div>
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="status-9" name="status" type="checkbox" value="9">
+                          <label class="govuk-label govuk-checkboxes__label" for="status-9">
+                            Academies and Schools Year 2022-23 (12)
+                          </label>
+                        </div>
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="status-10" name="status" type="checkbox"
+                            value="10">
+                          <label class="govuk-label govuk-checkboxes__label" for="status-10">
+                            Academies and Schools Year 2022-23 (12)
+                          </label>
+                        </div>
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="status-11" name="status" type="checkbox"
+                            value="11">
+                          <label class="govuk-label govuk-checkboxes__label" for="status-11">
+                            Academies and Schools Year 2022-23 (12)
+                          </label>
+                        </div>
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="status-12" name="status" type="checkbox"
+                            value="12">
+                          <label class="govuk-label govuk-checkboxes__label" for="status-12">
+                            Academies and Schools Year 2022-23 (12)
+                          </label>
+                        </div>
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="status-17" name="status" type="checkbox"
+                            value="17">
+                          <label class="govuk-label govuk-checkboxes__label" for="status-17">
+                            Academies and Schools Year 2022-23 (12)
+                          </label>
+
+                        </div>
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="status-13" name="status" type="checkbox"
+                            value="13">
+                          <label class="govuk-label govuk-checkboxes__label" for="status-13">
+                            Academies and Schools Year 2022-23 (12)
+                          </label>
+                        </div>
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="status-18" name="status" type="checkbox"
+                            value="18">
+                          <label class="govuk-label govuk-checkboxes__label" for="status-18">
+                            Academies and Schools Year 2022-23 (12)
+                          </label>
+
+                        </div>
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="status-14" name="status" type="checkbox"
+                            value="14">
+                          <label class="govuk-label govuk-checkboxes__label" for="status-14">
+                            Academies and Schools Year 2022-23 (12)
+                          </label>
+                        </div>
+
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="status-15" name="status" type="checkbox"
+                            value="15">
+                          <label class="govuk-label govuk-checkboxes__label" for="status-15">
+                            Academies and Schools Year 2022-23 (12)
+                          </label>
+                        </div>
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="status-16" name="status" type="checkbox"
+                            value="16">
+                          <label class="govuk-label govuk-checkboxes__label" for="status-16">
+                            Academies and Schools Year 2022-23 (12)
+                          </label>
+                        </div>
+
+                      </div>
+
+                    </fieldset>
+
+                  </div>
+                </div>
+              </div>
+              <div class="govuk-accordion__section">
+                <div class="govuk-accordion__section-header">
+                  <h2 class="govuk-accordion__section-heading">
+                    <span class="govuk-accordion__section-button govuk-!-padding-left-4 govuk-!-padding-top-4"
+                      id="accordion-default-heading-1">
+                      Status <p class="govuk-body-s govuk-!-margin-bottom-4 govuk-!-padding-top-4">0 Selected</p>
+                    </span>
+                  </h2>
+                </div>
+                <div id="accordion-default-content-3" class="govuk-accordion__section-content">
+                  <div class="govuk-form-group govuk-!-padding-left-4">
+                    <fieldset class="govuk-fieldset">
+                      <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+                      </legend>
+                      <div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="status" name="status" type="checkbox" value="1"
+                            aria-labelledby="status-label-draft">
+                          <label class="govuk-label govuk-checkboxes__label" for="status" id="status-label-draft">
+                            Draft (2)
+                          </label>
+                        </div>
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="status-2" name="status" type="checkbox" value="2"
+                            aria-labelledby="status-label-inprogress">
+                          <label class="govuk-label govuk-checkboxes__label" for="status-2"
+                            id="status-label-inprogress">
+                            Draft (3)
+                          </label>
+                        </div>
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="status-4" name="status" type="checkbox" value="4"
+                            aria-labelledby="status-label-published">
+                          <label class="govuk-label govuk-checkboxes__label" for="status-4" id="status-label-published">
+                            Published (1)
+                          </label>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+                </div>
+              </div>
+              <!--  Last updated on -->
+              <!-- <div class="govuk-accordion__section">
+                <div class="govuk-accordion__section-header">
+                  <h2 class="govuk-accordion__section-heading">
+                    <span class="govuk-accordion__section-button govuk-!-padding-left-4 govuk-!-padding-top-4"
+                      id="accordion-default-heading-1">
+                      Last updated on <p class="govuk-body-s govuk-!-margin-bottom-4 govuk-!-padding-top-4">0 Selected
+                      </p>
+                    </span>
+                  </h2>
+                </div>
+                <div id="accordion-default-content-4" class="govuk-accordion__section-content">
+                  <div class="govuk-form-group govuk-!-padding-left-4">
+                    <fieldset class="govuk-fieldset">
+                      <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+                      </legend>
+                      <div class="govuk-date-input" id="passport-issued">
+                        <div class="govuk-date-input__item">
+                          <div class="govuk-form-group">
+                            <label class="govuk-label govuk-date-input__label" for="passport-issued-day">Day</label>
+                            <input class="govuk-input govuk-date-input__input govuk-input--width-2" style="width:94%;"
+                              id="passport-issued-day" name="passport-issued-day" type="text" inputmode="numeric">
+                          </div>
+                        </div>
+                        <div class="govuk-date-input__item">
+                          <div class="govuk-form-group">
+                            <label class="govuk-label govuk-date-input__label" for="passport-issued-month">Month</label>
+                            <input class="govuk-input govuk-date-input__input govuk-input--width-2"
+                              id="passport-issued-month" name="passport-issued-month" type="text" inputmode="numeric">
+                          </div>
+                        </div>
+                        <div class="govuk-date-input__item">
+                          <div class="govuk-form-group">
+                            <label class="govuk-label govuk-date-input__label" for="passport-issued-year">Year</label>
+                            <input class="govuk-input govuk-date-input__input govuk-input--width-4"
+                              id="passport-issued-year" name="passport-issued-year" type="text" inputmode="numeric">
+                          </div>
+                        </div>
+                      </div>
+                      <p class="govuk-body govuk-!-margin-top-4"> till </p>
+                      <div class="govuk-date-input" id="passport-issued-till">
+                        <div class="govuk-date-input__item">
+                          <div class="govuk-form-group">
+                            <label class="govuk-label govuk-date-input__label"
+                              for="passport-issued-day-till">Day</label>
+                            <input class="govuk-input govuk-date-input__input govuk-input--width-2"
+                              id="passport-issued-day-till" name="passport-issued-day-till" type="text"
+                              inputmode="numeric">
+                          </div>
+                        </div>
+                        <div class="govuk-date-input__item">
+                          <div class="govuk-form-group">
+                            <label class="govuk-label govuk-date-input__label"
+                              for="passport-issued-month-till">Month</label>
+                            <input class="govuk-input govuk-date-input__input govuk-input--width-2"
+                              id="passport-issued-month-till" name="passport-issued-month-till" type="text"
+                              inputmode="numeric">
+                          </div>
+                        </div>
+                        <div class="govuk-date-input__item">
+                          <div class="govuk-form-group">
+                            <label class="govuk-label govuk-date-input__label"
+                              for="passport-issued-year-till">Year</label>
+                            <input class="govuk-input govuk-date-input__input govuk-input--width-4"
+                              id="passport-issued-year-till" name="passport-issued-year-till" type="text"
+                              inputmode="numeric">
+                          </div>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+                </div>
+              </div>
+            <  Last updated by>
+              <div class="govuk-accordion__section">
+                <div class="govuk-accordion__section-header">
+                  <h2 class="govuk-accordion__section-heading">
+                    <span class="govuk-accordion__section-button govuk-!-padding-left-4 govuk-!-padding-top-4"
+                      id="accordion-default-heading-1">
+                      Last updated by <p class="govuk-body-s govuk-!-margin-bottom-4 govuk-!-padding-top-4">0 Selected
+                      </p>
+                    </span>
+                    </span>
+                    </span>
+                  </h2>
+                </div>
+                <div id="accordion-default-content-3" class="govuk-accordion__section-content">
+                  <div class="govuk-form-group govuk-!-padding-left-4">
+                    <div class="govuk-form-group filterSearch"><label id="label-search3" class="govuk-label filterLabel"
+                        for="search-option3">Search for last updated by</label>
+                        <input
+                        class="govuk-input filterSearchInput govuk-!-margin-bottom-2" id="search-option3" style="width:94%;"
+                        aria-labelledby="label-search3" autocomplete="off" name="searchBox" type="text"></div>
+                    <fieldset class="govuk-fieldset">
+                      <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+                      </legend>
+                      <div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="last-updated-by-1" name="last-updated-by"
+                            type="checkbox" value="Rachel Rager">
+                          <label class="govuk-label govuk-checkboxes__label" for="last-updated-by-1">
+                            Rachel Rager
+                          </label>
+                        </div>
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="last-updated-by-2" name="last-updated-by"
+                            type="checkbox" value="Samanta Downs">
+                          <label class="govuk-label govuk-checkboxes__label" for="last-updated-by-2">
+                            Samanta Downs
+                          </label>
+                        </div>
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="last-updated-by-3" name="last-updated-by"
+                            type="checkbox" value="Charles D Costa">
+                          <label class="govuk-label govuk-checkboxes__label" for="last-updated-by-3">
+                            Charles D Costa
+                          </label>
+                        </div>
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="last-updated-by-4" name="last-updated-by"
+                            type="checkbox" value="Lucy chain">
+                          <label class="govuk-label govuk-checkboxes__label" for="last-updated-by-4">
+                            Lucy chain
+                          </label>
+                        </div>
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="last-updated-by-5" name="last-updated-by"
+                            type="checkbox" value="Steve Rogers">
+                          <label class="govuk-label govuk-checkboxes__label" for="last-updated-by-5">
+                            Steve Rogers
+                          </label>
+                        </div>
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="last-updated-by-6" name="last-updated-by"
+                            type="checkbox" value="Christ Eans">
+                          <label class="govuk-label govuk-checkboxes__label" for="last-updated-by-6">
+                            Christ Eans
+                          </label>
+                        </div>
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="last-updated-by-7" name="last-updated-by"
+                            type="checkbox" value="Alfred Novel">
+                          <label class="govuk-label govuk-checkboxes__label" for="last-updated-by-7">
+                            Alfred Novel
+                          </label>
+                        </div>
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="last-updated-by-8" name="last-updated-by"
+                            type="checkbox" value="Martina Chan">
+                          <label class="govuk-label govuk-checkboxes__label" for="last-updated-by-8">
+                            Martina Chan
+                          </label>
+                        </div>
+                        <div class="govuk-checkboxes__item">
+                          <input class="govuk-checkboxes__input" id="last-updated-by-9" name="last-updated-by"
+                            type="checkbox" value="Lucy Lopez">
+                          <label class="govuk-label govuk-checkboxes__label" for="last-updated-by-9">
+                            Lucy Lopez
+                          </label>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+                </div>
+              </div> -->
+              <!-- Last updated by end -->
+
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="moj-filter-layout__content">
+        <table class="govuk-table" id="template-table">
+          <caption class="govuk-table__caption govuk-table__caption--m">Template list</caption>
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+
+              <th scope="col" class="govuk-table__header">Name</th>
+
+              <th scope="col" class="govuk-table__header">Last updated on</th>
+
+              <th scope="col" class="govuk-table__header">Last updated by</th>
+
+              <th scope="col" class="govuk-table__header">Version</th>
+
+              <th scope="col" class="govuk-table__header">Status</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a href="manageTemplateInProgress.html" class="govuk-link"> {{
+                  data['fsName'] }} {{ data['fpName'] }}</a></th>
+              <td class="govuk-table__cell last-updated-on">3 Oct 2025, 04:10 PM</td>
+              <td class="govuk-table__cell">Samanta Downs</td>
+              <td class="govuk-table__cell">1.1</td>
+              <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">
+                  Draft
+                </strong></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a href="#" class="govuk-link">GAG
+                  AC-2526</a></th>
+              <td class="govuk-table__cell last-updated-on">3 Jun 2025, 04:10 PM</td>
+              <td class="govuk-table__cell">Samanta Downs</td>
+              <td class="govuk-table__cell">0.1</td>
+              <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">
+                  Draft
+                </strong></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a href="#" class="govuk-link">PSG AY-1</a></th>
+              <td class="govuk-table__cell last-updated-on">18 May 2025, 02:58 PM</td>
+              <td class="govuk-table__cell">Charles D Costa</td>
+              <td class="govuk-table__cell">7.2</td>
+              <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">
+                  Draft
+                </strong></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a href="#" class="govuk-link">RPA AC-2527</a></th>
+              <td class="govuk-table__cell last-updated-on">11 May 2025, 07:50 PM</td>
+              <td class="govuk-table__cell">Lucy chain</td>
+              <td class="govuk-table__cell">10.0</td>
+              <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">
+                  Published
+                </strong>
+              </td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a href="#" class="govuk-link">NLG AS-2526</a></th>
+              <td class="govuk-table__cell last-updated-on">1 May 2025, 08:47 PM</td>
+              <td class="govuk-table__cell">Steve Rogers</td>
+              <td class="govuk-table__cell">20.0</td>
+              <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">
+                  Published
+                </strong></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a href="#" class="govuk-link">LAREC FY-2526</a></th>
+              <td class="govuk-table__cell last-updated-on">21 Apr 2025, 02:30 PM</td>
+              <td class="govuk-table__cell">Christ Ean</td>
+              <td class="govuk-table__cell">9.1</td>
+              <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">
+                  Draft
+                </strong></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a href="#" class="govuk-link">1619AO AY-2425</a></th>
+              <td class="govuk-table__cell last-updated-on">17 Apr 2025, 08:41 PM</td>
+              <td class="govuk-table__cell">Charles D Costa</td>
+              <td class="govuk-table__cell">6.7</td>
+              <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">
+                  Draft
+                </strong></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a href="#" class="govuk-link">NMSS AY-2526</a></th>
+              <td class="govuk-table__cell last-updated-on">11 Apr 2025, 05:17 PM</td>
+              <td class="govuk-table__cell">Alfred Novel</td>
+              <td class="govuk-table__cell">33.0</td>
+              <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">
+                  Published
+                </strong></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a href="#" class="govuk-link">NMSS AY-2526</a></th>
+              <td class="govuk-table__cell last-updated-on">21 Mar 2025, 09:28 PM</td>
+              <td class="govuk-table__cell">Martina Chan</td>
+              <td class="govuk-table__cell">10.9</td>
+              <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">
+                  Draft
+                </strong></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a href="#" class="govuk-link">RPA AC-2425</a></th>
+              <td class="govuk-table__cell last-updated-on">11 Mar 2025, 07:50 PM</td>
+              <td class="govuk-table__cell">Lucy Lopez</td>
+              <td class="govuk-table__cell">1.0</td>
+              <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">
+                  Draft
+                </strong></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a href="#" class="govuk-link">RPA AC-2526</a></th>
+              <td class="govuk-table__cell last-updated-on">11 Feb 2025, 07:50 PM</td>
+              <td class="govuk-table__cell">Lucy Lopez</td>
+              <td class="govuk-table__cell">2.0</td>
+              <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">
+                  Draft
+                </strong></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <script>
+          // Enhance: Split date/time into two lines when filter is shown
+          document.addEventListener('DOMContentLoaded', function () {
+            var toggleBtn = document.getElementById('toggle-filters');
+            var filterPanel = document.querySelector('.moj-filter-layout__filter');
+            var table = document.getElementById('template-table');
+            var lastUpdatedCells = document.querySelectorAll('.last-updated-on');
+            var originalValues = Array.from(lastUpdatedCells).map(cell => cell.textContent);
+            toggleBtn.addEventListener('click', function () {
+              var expanded = filterPanel.style.display !== 'none';
+              if (expanded) {
+                table.classList.add('show-filter');
+                lastUpdatedCells.forEach(function (cell, i) {
+                  var parts = originalValues[i].split(', ');
+                  if (parts.length === 2) {
+                    cell.innerHTML = parts[0] + '<br>' + parts[1];
+                  }
+                });
+              } else {
+                table.classList.remove('show-filter');
+                lastUpdatedCells.forEach(function (cell, i) {
+                  cell.textContent = originalValues[i];
+                });
+              }
+            });
+          });
+        </script>
+
+        <nav class="govuk-pagination" aria-label="Pagination">
+          <ul class="govuk-pagination__list">
+            <li class="govuk-pagination__item govuk-pagination__item--current">
+              <a class="govuk-link govuk-pagination__link" href="#" aria-label="Page 1" aria-current="page">
+                1
+              </a>
+            </li>
+            <li class="govuk-pagination__item">
+              <a class="govuk-link govuk-pagination__link" href="#" aria-label="Page 2">
+                2
+              </a>
+            </li>
+            <li class="govuk-pagination__item">
+              <a class="govuk-link govuk-pagination__link" href="#" aria-label="Page 3">
+                3
+              </a>
+            </li>
+          </ul>
+          <div class="govuk-pagination__next">
+            <a class="govuk-link govuk-pagination__link" href="#" rel="next">
+              <span class="govuk-pagination__link-title">
+                Next<span class="govuk-visually-hidden"> page</span>
+              </span>
+              <svg class="govuk-pagination__icon govuk-pagination__icon--next" xmlns="http://www.w3.org/2000/svg"
+                height="13" width="15" aria-hidden="true" focusable="false" viewBox="0 0 15 13">
+                <path
+                  d="m8.107-0.0078125-1.4136 1.414 4.2926 4.293h-12.986v2h12.896l-4.1855 3.9766 1.377 1.4492 6.7441-6.4062-6.7246-6.7266z">
+                </path>
+              </svg>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.js"></script>
+
+
+  {% endblock %}

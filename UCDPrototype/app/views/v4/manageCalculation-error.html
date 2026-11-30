@@ -1,0 +1,427 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+Manage a calculation – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+
+{{ govukBackLink({
+text: "Back",
+href: "manageFundingLineStructure.html"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <!--Error notification-->
+    <div class="govuk-error-summary" data-module="govuk-error-summary">
+      <div role="alert">
+        <h2 class="govuk-error-summary__title">
+          There is a problem
+        </h2>
+        <div class="govuk-error-summary__body">
+          <ul class="govuk-list govuk-error-summary__list">
+            <li>
+              <a href="#event-name"> Calculation with this name already exists. Please enter a different
+                name.</a>content for (When a duplicate Calculation name is entered)
+            </li>
+            <li>
+              <a href="#event-name"> Calculation ID is required.</a>content for (When the Calculation ID is missing)
+            </li>
+            <li>
+              <a href="#event-name1"> Calculation with this ID already exists. Please enter a different ID.</a>content
+              for (When a duplicate Calculation ID is entered)
+            </li>
+            <li>
+              <a href="#event-name1"> Calculation ID is required.</a>content for (When the Calculation ID is missing)
+            </li>
+            <li>
+              <a href="#contact2"> Value format is required.</a>content for (When the value format is missing)
+            </li>
+               <li>
+              <a href="#numerator"> Grouprate format is required.</a>content for (When the grouprate format is missing)
+            </li>
+              <li>
+              <a href="#contact-10"> Percentage format is required.</a>content for (When the Percentage format is missing)
+            </li>
+          </ul>
+        </div>
+      </div>  
+    </div>
+    <h1 class="govuk-heading-l">
+      <span class="govuk-caption-l">Templates</span>
+      Manage a calculation
+    </h1>
+
+    {% include "includes/templateDetails.html" %}
+    <p class="govuk-body govuk-!-margin-top-6 govuk-!-margin-bottom-6">
+      <span class="govuk-tag govuk-tag--grey">v0.1 Draft</span>
+    </p>
+    <div class="govuk-form-group govuk-form-group--error">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="event-name">
+          Calculation name
+        </label>
+      </h2>
+      <p id="more-detail-error" class="govuk-error-message">
+        <span class="govuk-visually-hidden">Error:</span> Calculation name is required
+      </p>
+      <input class="govuk-input govuk-!-width-two-thirds govuk-input--error" id="event-name" name="eventName"
+        type="text" value="Students_Post 16 Funded Places_Value">
+    </div>
+    <div class="govuk-form-group govuk-form-group--error">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="event-name1">
+          Calculation ID
+        </label>
+      </h2>
+      <p id="more-detail-error" class="govuk-error-message">
+        <span class="govuk-visually-hidden">Error:</span> Calculation ID is required
+      </p>
+      <input class="govuk-input govuk-!-width-one-quarter govuk-input--error" id="event-name1" name="eventName1"
+        type="text" value="1">
+    </div>
+    <div class="govuk-form-group">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="event-name2">
+          Formula text (optional)
+        </label>
+      </h2>
+      <input class="govuk-input govuk-!-width-one-quarter" id="event-name2" name="eventName2" type="text" value="">
+    </div>
+
+    <!-- Calculation type -->
+    <div class="govuk-form-group">
+      <fieldset class="govuk-fieldset" aria-describedby="contact-hint">
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+          <h2 class="govuk-fieldset__heading">
+            Calculation type
+          </h2>
+        </legend>
+        <div id="contact-hint" class="govuk-hint">
+          Select one option
+        </div>
+        <div class="govuk-radios" data-module="govuk-radios">
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="contact" name="contact" type="radio" value="email">
+            <label class="govuk-label govuk-radios__label" for="contact">
+              Cash (Currency)
+            </label>
+            <div id="signIn-item-hint" class="govuk-hint govuk-radios__hint">
+              This is a hint text content placeholder. #Content...
+            </div>
+          </div>
+
+          <!-- Adjustment -->
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="contact" name="contact" type="radio" value="email">
+            <label class="govuk-label govuk-radios__label" for="contact">
+              Adjustment (Currency)
+            </label>
+            <div id="signIn-item-hint" class="govuk-hint govuk-radios__hint">
+              This is a hint text content placeholder. #Content...
+            </div>
+          </div>
+
+          <!-- Rate -->
+
+          <div class="govuk-radios" data-module="govuk-radios">
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="contact2" name="contact" type="radio" value="email" checked
+                data-aria-controls="conditional-contact">
+              <label class="govuk-label govuk-radios__label" for="contact">
+                Rate
+              </label>
+              <div id="signIn-item-hint" class="govuk-hint govuk-radios__hint">
+                This is a hint text content placeholder. #Content...
+              </div>
+            </div>
+            <div class="govuk-radios__conditional" id="conditional-contact">
+              <div class="govuk-form-group govuk-form-group--error">
+                <p id="more-detail-error" class="govuk-error-message">
+                  <span class="govuk-visually-hidden">Error:</span> Value format is required
+                </p>
+                <div class="govuk-radios" data-module="govuk-radios">
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input govuk-input--error" id="contact-by-email1" name="contactByEmai1l"
+                      type="radio" value="month">
+                    <label class="govuk-label govuk-radios__label" for="contact-by-email1">
+                      Currency
+                    </label>
+                  </div>
+                </div>
+                <div class="govuk-radios" data-module="govuk-radios">
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input govuk-input--error" id="contact-by-email1" name="contactByEmai1l"
+                      type="radio" value="month">
+                    <label class="govuk-label govuk-radios__label" for="contact-by-email1">
+                      Percentage
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <!-- Pupil number -->
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="contact" name="contact" type="radio" value="email">
+              <label class="govuk-label govuk-radios__label" for="contact">
+                Pupil number (number)
+              </label>
+              <div id="signIn-item-hint" class="govuk-hint govuk-radios__hint">
+                This is a hint text content placeholder. #Content...
+              </div>
+            </div>
+
+            <!-- Number -->
+
+            <div class="govuk-radios__item govuk-radios__item--error">
+              <input class="govuk-radios__input" id="contact-3" name="contact" type="radio" value="phone"
+                data-aria-controls="conditional-contact-3">
+              <label class="govuk-label govuk-radios__label" for="contact-3">
+                Number
+              </label>
+              <div id="signIn-item-hint" class="govuk-hint govuk-radios__hint">
+                This is a hint text content placeholder. #Content...
+              </div>
+            </div>
+            <div class="govuk-radios__conditional" id="conditional-contact-3">
+               <div class="govuk-form-group govuk-form-group--error">
+                <p id="more-detail-error" class="govuk-error-message">
+                  <span class="govuk-visually-hidden">Error:</span> Value format is required
+                </p>
+              <div class="govuk-radios " data-module="govuk-radios">
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input govuk-input--error" id="contact-by-email1" name="contactByEmai1l"
+                    type="radio" value="month">
+                  <label class="govuk-label govuk-radios__label" for="contact-by-email1">
+                    Currency
+                  </label>
+                </div>
+              </div>
+              <div class="govuk-radios" data-module="govuk-radios">
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input govuk-input--error" id="contact-by-email1" name="contactByEmai1l"
+                    type="radio" value="month">
+                  <label class="govuk-label govuk-radios__label" for="contact-by-email1">
+                    Number
+                  </label>
+                </div>
+              </div>
+              </div>
+            </div>
+
+            <!-- Weighting -->
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="contact-4" name="contact" type="radio" value="phone"
+                data-aria-controls="conditional-contact-4">
+              <label class="govuk-label govuk-radios__label" for="contact-4">
+                Weighting
+              </label>
+              <div id="signIn-item-hint" class="govuk-hint govuk-radios__hint">
+                This is a hint text content placeholder. #Content...
+              </div>
+            </div>
+            <div class="govuk-radios__conditional" id="conditional-contact-4">
+               <div class="govuk-form-group govuk-form-group--error">
+                <p id="more-detail-error" class="govuk-error-message">
+                  <span class="govuk-visually-hidden">Error:</span> Value format is required
+                </p>
+              <div class="govuk-radios__item">
+                <input class="govuk-radios__input" id="contact-by-email1" name="contactByEmai1l" type="radio"
+                  value="month">
+                <label class="govuk-label govuk-radios__label" for="contact-by-email1">
+                  Number
+                </label>
+              </div>
+              <div class="govuk-radios__item">
+                <input class="govuk-radios__input" id="contact-by-email1" name="contactByEmai1l" type="radio"
+                  value="month">
+                <label class="govuk-label govuk-radios__label" for="contact-by-email1">
+                  Percentage
+                </label>
+              </div>
+              </div>
+            </div>
+
+            <!-- Boolean -->
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="contact" name="contact" type="radio" value="email">
+              <label class="govuk-label govuk-radios__label" for="contact">
+                Boolean
+              </label>
+              <div id="signIn-item-hint" class="govuk-hint govuk-radios__hint">
+                This is a hint text content placeholder. #Content...
+              </div>
+            </div>
+
+            <!-- Enum -->
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="contact-5" name="contact" type="radio" value="phone"
+                data-aria-controls="conditional-contact-5">
+              <label class="govuk-label govuk-radios__label" for="contact-5">
+                Enum (String)
+              </label>
+              <div id="signIn-item-hint" class="govuk-hint govuk-radios__hint">
+                This is a hint text content placeholder. #Content...
+              </div>
+            </div>
+            <div class="govuk-radios__conditional" id="conditional-contact-5">
+              <div class="govuk-form-group govuk-input--error">
+                <label class="govuk-label" for="contact-by-email">
+                  Allowed string value
+                </label>
+                 <p id="more-detail-error" class="govuk-error-message">
+                  <span class="govuk-visually-hidden">Error:</span> Value format is required
+                </p>
+                <input class="govuk-input govuk-!-width-one-third govuk-input--error" id="contact-by-email" name="contactByEmail"
+                  type="email" spellcheck="false" autocomplete="email"> </br>
+                <button class="govuk-button govuk-!-margin-top-2" type="button"> Add value </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+    </div>
+
+
+    <!-- aggregation type -->
+    <div class="govuk-form-group">
+      <fieldset class="govuk-fieldset" aria-describedby="contact-hint">
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+          <h2 class="govuk-fieldset__heading">
+            Aggregation type
+          </h2>
+        </legend>
+        <div id="contact-hint" class="govuk-hint">
+          Select one option
+        </div>
+        <div class="govuk-radios" data-module="govuk-radios">
+
+          <!-- None -->
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="contact-6" name="contact" type="radio" value="email">
+            <label class="govuk-label govuk-radios__label" for="contact-6">
+              None
+            </label>
+            <div id="signIn-item-hint" class="govuk-hint govuk-radios__hint">
+              This is a hint text content placeholder. #Content...
+            </div>
+          </div>
+
+          <!-- Average -->
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="contact-7" name="contact" type="radio" value="email">
+            <label class="govuk-label govuk-radios__label" for="contact-7">
+              Average
+            </label>
+            <div id="signIn-item-hint" class="govuk-hint govuk-radios__hint">
+              This is a hint text content placeholder. #Content...
+            </div>
+          </div>
+
+          <!-- Sum -->
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="contact-8" name="contact" type="radio" value="email">
+            <label class="govuk-label govuk-radios__label" for="contact-8">
+              Sum
+            </label>
+            <div id="signIn-item-hint" class="govuk-hint govuk-radios__hint">
+              This is a hint text content placeholder. #Content...
+            </div>
+          </div>
+
+          <!-- Grouprate -->
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="numerator" name="contact" type="radio" value="phone"
+              data-aria-controls="conditional-contact-9">
+            <label class="govuk-label govuk-radios__label" for="numerator">
+              Group rate
+            </label>
+            <div id="signIn-item-hint" class="govuk-hint govuk-radios__hint">
+              This is a hint text content placeholder. #Content...
+            </div>
+          </div>
+          <div class="govuk-radios__conditional govuk-radios__conditional--hidden" id="conditional-contact-9">
+            <div class="govuk-form-group govuk-form-group--error">
+              <label class="govuk-label" for="contact-by-email">
+                Select numerator calculation
+              </label>
+              <p id="more-detail-error" class="govuk-error-message">
+                  <span class="govuk-visually-hidden">Error:</span> Selected the numerator field must be populated
+                </p>
+              <input class="govuk-input govuk-!-width-one-third govuk-input--error" id="numerator" name="contactByEmail"
+                type="email" spellcheck="false" autocomplete="email"> </br>
+            </div>
+            <div class="govuk-form-group govuk-form-group--error">
+              <label class="govuk-label" for="contact-by-email">
+                Select denominator calculation
+              </label>
+              <p id="more-detail-error" class="govuk-error-message">
+                  <span class="govuk-visually-hidden">Error:</span> Selected the denominator field must be populated
+                </p>
+              <input class="govuk-input govuk-!-width-one-third govuk-input--error" id="contact-by-email" name="contactByEmail"
+                type="email" spellcheck="false" autocomplete="email"> </br>
+            </div>
+          </div>
+
+          <!-- Percentage change between A and B -->
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="contact-10" name="contact" type="radio" value="phone"
+              data-aria-controls="conditional-contact-10">
+            <label class="govuk-label govuk-radios__label" for="contact-10">
+              Percentage change between A and B
+            </label>
+            <div id="signIn-item-hint" class="govuk-hint govuk-radios__hint">
+              This is a hint text content placeholder. #Content...
+            </div>
+          </div>
+          <div class="govuk-radios__conditional govuk-radios__conditional--hidden" id="conditional-contact-10">
+            <div class="govuk-form-group govuk-form-group--error">
+              <label class="govuk-label" for="contact-by-email">
+                Select Calculation A
+              </label>
+               <p id="more-detail-error" class="govuk-error-message">
+                  <span class="govuk-visually-hidden">Error:</span> Selected the Calculation A field must be populated 
+                </p>
+              <input class="govuk-input govuk-!-width-one-third govuk-input--error" id="contact-by-email" name="contactByEmail"
+                type="email" spellcheck="false" autocomplete="email"> </br>
+            </div>
+            <div class="govuk-form-group govuk-form-group--error">
+              <label class="govuk-label" for="contact-by-email">
+                Select Calculation B
+              </label>
+               <p id="more-detail-error" class="govuk-error-message">
+                  <span class="govuk-visually-hidden">Error:</span> Selected the Calculation B field must be populated 
+                </p>
+              <input class="govuk-input govuk-!-width-one-third govuk-input--error" id="contact-by-email" name="contactByEmail"
+                type="email" spellcheck="false" autocomplete="email"> </br>
+            </div>
+          </div>
+
+        </div>
+      </fieldset>
+    </div>
+
+    <!-- Button -->
+    <div class="govuk-button-group">
+      <a href="manageCalculation-save.html" type="submit" id="saveButton" class="govuk-button"
+        data-module="govuk-button">Save </a>
+      <a href="manageCalculation-clone.html" type="submit" class="govuk-button govuk-button--secondary"
+        data-module="govuk-button ">Clone </a>
+
+      <a href="deleteCalculation.html" type="submit" class="govuk-button govuk-button--warning"
+        data-module="govuk-button ">Delete </a>
+
+    </div>
+  </div>
+</div>
+
+
+{% endblock %}

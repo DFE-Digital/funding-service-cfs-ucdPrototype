@@ -1,0 +1,72 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+Edit a funding line – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+
+{{ govukBackLink({
+text: "Back",
+href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+  
+    <h1 class="govuk-heading-l">
+      <span class="govuk-caption-l">Templates</span>
+      View a funding line
+    </h1>
+     <h2 class="govuk-heading-m govuk-!-margin-top-6 govuk-!-margin-bottom-6">
+      Template name: 16 - 19 AY-2425
+    </h2>
+    <p class="govuk-body govuk-!-margin-top-6 govuk-!-margin-bottom-6">
+      <span class="govuk-tag govuk-tag--grey">v0.2 Draft</span>
+    </p>
+    <!-- Funding line read only summary view -->
+    <dl class="govuk-summary-list">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Internal funding line name
+        </dt>
+        <dd class="govuk-summary-list__value">
+          Free courses for jobs learner support.
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          External funding line name
+        </dt>
+        <dd class="govuk-summary-list__value">
+          Free courses - learner support payment
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Funding line ID
+        </dt>
+        <dd class="govuk-summary-list__value">
+          1
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Funding line type
+        </dt>
+        <dd class="govuk-summary-list__value">
+          Payment (PSG-0001)
+        </dd>
+    </dl>
+    <!-- <div class="govuk-button-group">
+      <a href="ro-viewFundingLineStructure.html" type="submit" class="govuk-button govuk-button--secondary"
+        data-module="govuk-button ">Back to funding line structure</a>
+    </div> -->
+  </div>
+</div>
+
+{% endblock %}

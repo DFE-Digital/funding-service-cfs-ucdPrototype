@@ -1,0 +1,94 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+Create a template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+{{ govukBackLink({
+text: "Back",
+href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+<!-- grid-two-third -->
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+        <!-- body start -->
+        <form class="form" action="" method="post">
+            <h1 class="govuk-heading-l">
+                Create a template
+            </h1>
+
+            <!-- FS -->
+            <div class="govuk-form-group">
+                <h2 class="govuk-label-wrapper">
+                    <label class="govuk-label govuk-label--m" for="fs-name">
+                        Select a funding stream
+                    </label>
+                </h2>
+                <!-- hint text -->
+                <div id="fs-hint" class="govuk-hint" for="fsName">
+                    Start typing to select a funding stream from the list
+                </div>
+                <!-- autocomplete & select (include function) -->
+                <select class="govuk-select" id="fs-name" name="fsName" aria-labelledby="fs-hint">
+                    {% include "includes/fundingStreamList.html" %}
+                </select>
+            </div>
+
+            <!-- FP -->
+            <div class="govuk-form-group">
+                <h2 class="govuk-label-wrapper">
+                    <label class="govuk-label govuk-label--m" for="fp-name">
+                        Select a funding period
+                    </label>
+                </h2>
+                <!-- hint text -->
+                <div id="fp-hint" class="govuk-hint" for="fpName">
+                    Start typing to select a funding period from the list
+                </div>
+                <!-- autocomplete & select (include function) -->
+                <select class="govuk-select" id="fp-name" name="fpName" aria-labelledby="fp-hint">
+                    {% include "includes/fundingPeriodList.html" %}
+                </select>
+            </div>
+
+            <!-- description -->
+            <div class="govuk-form-group govuk-character-count" data-module="govuk-character-count"
+                data-maxlength="200">
+                <h2 class="govuk-label-wrapper">
+                    <label class="govuk-label govuk-label--m" for="desc-char">
+                        Add a template description
+                    </label>
+                </h2>
+                <div id="desc-char-hint" class="govuk-hint">
+                    Include information related to this template that might help you or other users later
+                </div>
+                <textarea class="govuk-textarea govuk-js-character-count" id="desc-char" name="descChar" rows="5"
+                    aria-describedby="desc-char-info "></textarea>
+                <div id="desc-char-info" class="govuk-hint govuk-character-count__message">
+                    You can enter up to 200 characters
+                </div>
+            </div>
+
+            <!-- button -->
+            <button type="submit" class="govuk-button" data-module="govuk-button" id="checkBtn">
+                Save
+            </button>
+        </form>
+        <!-- body end -->
+
+    </div>
+</div>
+
+<link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.js"></script>
+
+
+{% endblock %}

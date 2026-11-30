@@ -1,0 +1,84 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+Delete a funding line – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+{{ govukBackLink({
+text: "Back",
+href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+       
+<div class="govuk-error-summary" data-module="govuk-error-summary">
+                <div role="alert">
+                    <h2 class="govuk-error-summary__title">
+                        There is a problem
+                    </h2>
+                    <div class="govuk-error-summary__body">
+                        <ul class="govuk-list govuk-error-summary__list">
+                           
+                            <li>
+                                <a href="#checkbox"> You must confirm your understanding to continue</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        <!-- body start -->
+        <h1 class="govuk-heading-l">
+           Delete a funding line
+        </h1>
+      <p class="govuk-body govuk-!-font-size-24 govuk-!-margin-top-6 govuk-!-margin-bottom-6">
+           Funding line name: Free courses for jobs learner support
+        </p>
+        <!-- <p class="govuk-body  govuk-!-margin-bottom-6">
+         You will lose all associated nodes, funding lines and calculations.
+                    </p> -->
+        <div class="govuk-warning-text govuk-!-font-size-24">
+            <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+            <strong class="govuk-warning-text__text">
+                <span class="govuk-visually-hidden">Warning</span>
+                        You will lose all associated nodes, funding lines and calculations.
+            </strong>
+        </div>
+
+        <!-- checkbox -->
+            <div class="govuk-form-group govuk-form-group--error">
+            <fieldset class="govuk-fieldset" aria-describedby="confirm">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+                    <h2 class="govuk-fieldset__heading">
+                        Declaration
+                    </h2>
+                </legend>
+
+                <span id="confirm" class="govuk-visually-hidden">
+                    Delete confirmation
+                </span>
+ <p id="nationality-error" class="govuk-error-message">
+      <span class="govuk-visually-hidden">Error:</span> You must confirm your understanding to continue
+    </p>
+                <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+                    <div class="govuk-checkboxes__item">
+                        <input class="govuk-checkboxes__input" id="checkbox" name="checkbox1" type="checkbox">
+                        <label class="govuk-label govuk-checkboxes__label" for="checkbox">
+                            I understand this action cannot be undone
+                        </label>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+            <a href="manageFundingLineStructure.html" type="submit" class="govuk-button govuk-button--warning" data-module="govuk-button">
+                Delete
+            </a>
+       
+    </div>
+</div>
+{% endblock %}

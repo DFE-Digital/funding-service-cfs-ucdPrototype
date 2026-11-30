@@ -1,0 +1,34 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+Clone a template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+
+{{ govukBackLink({
+text: "Back",
+href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+        <!-- Manage data heading -->
+        <h1 class="govuk-heading-l">
+            Template cloning failed
+        </h1>
+        <p class="govuk-body govuk-!-margin-top-6 govuk-!-margin-bottom-6">You can only clone a template that has an
+            associated funding period.</p>
+        <p class="govuk-body">
+If you need help, <a href="mailto:admin@example.com">send an email to your system administrator</a>.</p>
+        <p class="govuk-body">Your current system administrator is <strong>Robert Sparks</strong>.</p>
+
+    </div>
+</div>
+
+{% endblock %}

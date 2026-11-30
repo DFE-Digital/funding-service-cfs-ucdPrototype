@@ -1,0 +1,45 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+Edit a template description– {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+
+{{ govukBackLink({
+text: "Back",
+href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" action="javascript:window.history.back()">
+      <div class="govuk-form-group govuk-character-count" data-module="govuk-character-count" data-maxlength="200">
+        <h1 class="govuk-label-wrapper">
+          <span class="govuk-caption-l">Templates</span>
+          <label class="govuk-label govuk-label--l" for="with-hint">
+            Edit a template description
+          </label>
+        </h1>
+        <div id="with-hint-hint" class="govuk-hint">
+          Include information related to this template that might help you or other users later
+        </div>
+        <textarea class="govuk-textarea govuk-js-character-count" id="with-hint" name="withHint" rows="5"
+          aria-describedby="with-hint-info with-hint-hint " autocomplete="off"> {{ data['descChar'] }}</textarea>
+        <div id="with-hint-info" class="govuk-hint govuk-character-count__message">
+          You can enter up to 200 characters
+        </div>
+      </div>
+      <div class="govuk-button-group">
+        <button class="govuk-button govuk-button" data-module="govuk-button">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

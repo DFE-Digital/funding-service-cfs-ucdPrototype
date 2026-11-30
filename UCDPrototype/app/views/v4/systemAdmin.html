@@ -1,0 +1,313 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+  Manage user permissions – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+  {{ govukBackLink({
+  text: "Back",
+  href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+ <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <div class="govuk-notification-banner govuk-notification-banner--success govuk-visually-hidden" id="notification"  role="alert" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
+        <div class="govuk-notification-banner__header">
+          <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">
+            Success
+          </h2>
+        </div>
+        <div class="govuk-notification-banner__content">
+          <h3 class="govuk-notification-banner__heading">
+          You have saved {{ data['fpName'] }}’s permissions for the {{ data['fsName'] }} funding stream 
+          </h3>
+        </div>
+     </div>
+    </div>
+  </div>
+<!-- grid-full -->
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <!-- body start -->
+    <h1 class="govuk-heading-l">
+     {{ data['fpName'] }} - {{ data['fsName'] }} funding stream
+    </h1>
+</div>
+  <div class="govuk-grid-column-full">
+    <div class="govuk-form-group">
+  <fieldset class="govuk-fieldset">
+    <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+      <h2 class="govuk-fieldset__heading">
+        Administration 
+      </h2>
+    </legend>
+    <div class="govuk-checkboxes govuk-checkboxes" data-module="govuk-checkboxes">
+      <div class="govuk-checkboxes__item">
+        <input class="govuk-checkboxes__input" id="checkbox" name="checkbox" type="checkbox" value="grant">
+        <label class="govuk-label govuk-checkboxes__label" for="checkbox">
+         <strong> Grant and remove</strong> permissions to users of a funding stream
+        </label>
+      </div>
+  </fieldset>
+</div>
+<!-- calculation -->
+<div class="govuk-form-group">
+  <fieldset class="govuk-fieldset">
+    <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+      <h2 class="govuk-fieldset__heading">
+        Calculations
+      </h2>
+    </legend>
+    <div class="govuk-checkboxes govuk-checkboxes" data-module="govuk-checkboxes">
+      <div class="govuk-checkboxes__item">
+        <input class="govuk-checkboxes__input" id="checkbox-1" name="checkbox-1" type="checkbox" value="approve-all">
+        <label class="govuk-label govuk-checkboxes__label" for="checkbox-1">
+         <strong>Approve</strong> all calculations at once
+        </label>
+      </div>
+      <div class="govuk-checkboxes__item">
+        <input class="govuk-checkboxes__input" id="checkbox-2" name="checkbox-2" type="checkbox" value="approve-any">
+        <label class="govuk-label govuk-checkboxes__label" for="checkbox-2">
+           <strong> Approve</strong> any calculations at once
+        </label>
+      </div>
+      <div class="govuk-checkboxes__item">
+        <input class="govuk-checkboxes__input" id="checkbox-3" name="checkbox-3" type="checkbox" value="approve-calculation">
+        <label class="govuk-label govuk-checkboxes__label" for="checkbox-3">
+           <strong>Approve</strong> calculations edited by another user
+        </label>
+      </div>
+      <div class="govuk-checkboxes__item">
+        <input class="govuk-checkboxes__input" id="checkbox-4" name="checkbox-4" type="checkbox" value="edit-calculation">
+        <label class="govuk-label govuk-checkboxes__label" for="checkbox-4">
+          <strong> Edit </strong>calculations within a specification for the funding stream
+        </label>
+      </div>
+    </div>
+  </fieldset>
+</div>
+
+<!-- data -->
+ <div class="govuk-form-group">
+  <fieldset class="govuk-fieldset">
+    <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+      <h2 class="govuk-fieldset__heading">
+        Data
+      </h2>
+    </legend>
+    <div class="govuk-checkboxes govuk-checkboxes" data-module="govuk-checkboxes">
+      <div class="govuk-checkboxes__item">
+        <input class="govuk-checkboxes__input" id="checkbox-5" name="checkbox-5" type="checkbox" value="Map">
+        <label class="govuk-label govuk-checkboxes__label" for="checkbox-5">
+         <strong>Map</strong> data source files to datasets within a specification for the funding stream
+        </label>
+      </div>
+      <div class="govuk-checkboxes__item">
+        <input class="govuk-checkboxes__input" id="checkbox-6" name="checkbox-6" type="checkbox" value="Push">
+        <label class="govuk-label govuk-checkboxes__label" for="checkbox-6">
+         <strong>Push</strong> CFS data into SQL for QA
+        </label>
+      </div>
+      <div class="govuk-checkboxes__item">
+        <input class="govuk-checkboxes__input" id="checkbox-7" name="checkbox-7" type="checkbox" value="Upload">
+        <label class="govuk-label govuk-checkboxes__label" for="checkbox-7">
+         <strong>Upload or update</strong> data source files for a data schema belonging to the funding stream
+        </label>
+      </div>
+    </div>
+  </fieldset>
+</div>
+
+
+<!-- funding -->
+ <div class="govuk-form-group">
+  <fieldset class="govuk-fieldset">
+    <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+      <h2 class="govuk-fieldset__heading">
+        Funding
+      </h2>
+    </legend>
+    <div class="govuk-checkboxes govuk-checkboxes" data-module="govuk-checkboxes">
+      <div class="govuk-checkboxes__item">
+        <input class="govuk-checkboxes__input" id="checkbox-9" name="checkbox-9" type="checkbox" value="approve-funding">
+        <label class="govuk-label govuk-checkboxes__label" for="checkbox-9">
+         <strong>Approve</strong> funding allocation values for a specification for the funding stream that has been chosen for funding
+        </label>
+      </div>
+      <div class="govuk-checkboxes__item">
+        <input class="govuk-checkboxes__input" id="checkbox-10" name="checkbox-10" type="checkbox" value="choose-specification">
+        <label class="govuk-label govuk-checkboxes__label" for="checkbox-10">
+          <strong>Choose</strong> an approved specification for the funding stream so that funding allocation values are generated and can be approved and released
+        </label>
+      </div>
+      <div class="govuk-checkboxes__item">
+        <input class="govuk-checkboxes__input" id="checkbox-11" name="checkbox-11" type="checkbox" value="Refesh-funding">
+        <label class="govuk-label govuk-checkboxes__label" for="checkbox-11">
+         <strong>Refresh</strong> the funding allocation values for a specification for the funding stream that has been chosen for funding
+        </label>
+      </div>
+      <div class="govuk-checkboxes__item">
+        <input class="govuk-checkboxes__input" id="checkbox-12" name="checkbox-12" type="checkbox" value="Release-funding">
+        <label class="govuk-label govuk-checkboxes__label" for="checkbox-12">
+        <strong>Release</strong> funding allocation values to the service that manages statements for providers
+        </label>
+      </div>
+       <div class="govuk-checkboxes__item">
+        <input class="govuk-checkboxes__input" id="checkbox-13" name="checkbox-13" type="checkbox" value="release-funding-allocation">
+        <label class="govuk-label govuk-checkboxes__label" for="checkbox-13">
+       <strong>Release</strong> funding allocation values to the services that manage contracts or payments for providers
+        </label>
+      </div>
+    </div>
+  </fieldset>
+</div>
+
+<!-- profiles -->
+<div class="govuk-form-group">
+  <fieldset class="govuk-fieldset">
+    <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+      <h2 class="govuk-fieldset__heading">
+        Profiles
+      </h2>
+    </legend>
+    <div class="govuk-checkboxes govuk-checkboxes" data-module="govuk-checkboxes">
+      <div class="govuk-checkboxes__item">
+        <input class="govuk-checkboxes__input" id="checkbox-14" name="checkbox-14" type="checkbox" value="custom-profile">
+        <label class="govuk-label govuk-checkboxes__label" for="checkbox-14">
+          <strong>Apply</strong> custom profile patterns for funding lines within the funding stream
+        </label>
+      </div>
+      <div class="govuk-checkboxes__item">
+        <input class="govuk-checkboxes__input" id="checkbox-15" name="checkbox-15" type="checkbox" value="profile-pattern">
+        <label class="govuk-label govuk-checkboxes__label" for="checkbox-15">
+        <strong>Assign</strong> profile patterns for funding lines within the funding stream
+        </label>
+      </div>
+      <div class="govuk-checkboxes__item">
+        <input class="govuk-checkboxes__input" id="checkbox-16" name="checkbox-16" type="checkbox" value="create-profile-pattern">
+        <label class="govuk-label govuk-checkboxes__label" for="checkbox-16">
+          <strong>Create</strong> profile patterns for funding lines within the funding stream
+        </label>
+      </div>
+      <div class="govuk-checkboxes__item">
+        <input class="govuk-checkboxes__input" id="checkbox-17" name="checkbox-17" type="checkbox" value="edit-profile-pattern">
+        <label class="govuk-label govuk-checkboxes__label" for="checkbox-17">
+          <strong>Edit</strong> profile patterns for funding lines within the funding stream
+        </label>
+      </div>
+    </div>
+  </fieldset>
+</div>
+<!-- specification -->
+<div class="govuk-form-group">
+  <fieldset class="govuk-fieldset">
+    <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+      <h2 class="govuk-fieldset__heading">
+        Specification
+      </h2>
+    </legend>
+    <div class="govuk-checkboxes govuk-checkboxes" data-module="govuk-checkboxes">
+      <div class="govuk-checkboxes__item">
+        <input class="govuk-checkboxes__input" id="checkbox-18" name="checkbox-18" type="checkbox" value="approve-specification">
+        <label class="govuk-label govuk-checkboxes__label" for="checkbox-18">
+          <strong>Approve</strong> a specification for the funding stream
+        </label>
+      </div>
+      <div class="govuk-checkboxes__item">
+        <input class="govuk-checkboxes__input" id="checkbox-19" name="checkbox-19" type="checkbox" value="create-specification">
+        <label class="govuk-label govuk-checkboxes__label" for="checkbox-19">
+          <strong>Create</strong> a specification for the funding stream
+        </label>
+      </div>
+      <div class="govuk-checkboxes__item">
+        <input class="govuk-checkboxes__input" id="checkbox-20" name="checkbox-20" type="checkbox" value="edit-specification">
+        <label class="govuk-label govuk-checkboxes__label" for="checkbox-20">
+          <strong>Edit</strong> a specification for the funding stream
+        </label>
+      </div>
+    </div>
+  </fieldset>
+</div>
+
+
+<!-- templates -->
+
+<div class="govuk-form-group">
+  <fieldset class="govuk-fieldset">
+    <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+      <h2 class="govuk-fieldset__heading">
+        Templates
+      </h2>
+    </legend>
+    <div class="govuk-checkboxes govuk-checkboxes" data-module="govuk-checkboxes">
+      <div class="govuk-checkboxes__item">
+        <input class="govuk-checkboxes__input" id="checkbox-21" name="checkbox-21" type="checkbox" value="publish-template">
+        <label class="govuk-label govuk-checkboxes__label" for="checkbox-21">
+          <strong>Publish</strong> templates for the funding stream
+        </label>
+      </div>
+      <div class="govuk-checkboxes__item">
+        <input class="govuk-checkboxes__input" id="checkbox-22" name="checkbox-22" type="checkbox" value="create-template">
+        <label class="govuk-label govuk-checkboxes__label" for="checkbox-22">
+         <strong>Create</strong> templates for the funding stream
+        </label>
+      </div>
+      <div class="govuk-checkboxes__item">
+        <input class="govuk-checkboxes__input" id="checkbox-23" name="checkbox-23" type="checkbox" value="edit-template">
+        <label class="govuk-label govuk-checkboxes__label" for="checkbox-23">
+         <strong>Edit</strong> templates for the funding stream
+        </label>
+      </div>
+    </div>
+  </fieldset>
+</div>
+
+  <!-- button -->
+    <div class="govuk-button-group">
+    <button type="button" id="showCheckedBtn" class="govuk-button" data-module="govuk-button">
+     Save permissions
+    </button>
+    <button type="button" id="clearCheckedBtn" class="govuk-button govuk-button--secondary" data-module="govuk-button">
+      Clear
+    </button>
+    </div>
+   
+  <!-- body end -->
+
+  </div>
+</div>
+
+<script>
+   
+  // JavaScript to handle the button click and show the notification
+  // Ensure scroll to top when showing notification
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.getElementById('showCheckedBtn').addEventListener('click', function() {
+    // Select all checked checkboxes within the form groups (permissions)
+    var checkedOptions = Array.from(document.querySelectorAll('.govuk-checkboxes__input:checked'));
+    var notification = document.getElementById('notification');
+    if (checkedOptions.length >= 0) {
+      notification.classList.remove('govuk-visually-hidden');
+    } else {
+      notification.classList.add('govuk-visually-hidden');
+    }
+    scrollToTop();
+  });
+  // Clear all checkboxes 
+  document.getElementById('clearCheckedBtn').addEventListener('click', function() {
+  var checkboxes = document.querySelectorAll('.govuk-checkboxes__input');
+  checkboxes.forEach(function(cb) { cb.checked = false; });
+ // scrollToTop(0);
+   notification.classList.add('govuk-visually-hidden');
+
+  });
+</script>
+{% endblock %}

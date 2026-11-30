@@ -1,0 +1,77 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+Clone a calculation – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+
+{{ govukBackLink({
+text: "Back",
+href: "templatesDraft.html"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+<div class="govuk-error-summary" data-module="govuk-error-summary">
+  <div role="alert">
+    <h2 class="govuk-error-summary__title">
+      There is a problem
+    </h2>
+    <div class="govuk-error-summary__body">
+      <ul class="govuk-list govuk-error-summary__list">
+        <li>
+          <a href="error">Select an existing calculation to clone</a>
+        </li>
+       
+      </ul>
+    </div>
+  </div>
+</div>
+    <h1 class="govuk-heading-l">
+      <span class="govuk-caption-l">Templates</span>
+      Clone a calculation
+    </h1>
+    <p class="govuk-body govuk-!-margin-top-6 govuk-!-margin-bottom-6">Clone an existing calculation to the current
+      calculation.</p>
+    <p class="govuk-body">
+      Calculation name: Students_Post 16 Funded Places_Value<br />
+      Calculation ID: 1
+    </p>
+
+
+    <div class="govuk-form-group govuk-form-group--error govuk-!-margin-top-8" >
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="fs-name">
+          Find an existing calculation
+        </label>
+      </h2>
+      <!-- hint text -->
+      <div id="fs-hint" class="govuk-hint" for="fsName">
+        Start typing to select an option from the list
+      </div>
+       <p id="full-name-input-error" class="govuk-error-message">
+    <span class="govuk-visually-hidden">Error:</span> Select an existing calculation to clone
+  </p>
+      <!-- autocomplete & select (include function) -->
+      <select class="govuk-select govuk-input--error" id="fs-name" name="fsName" aria-labelledby="fs-hint">
+
+        {% include "includes/fundingCalculation.html" %}
+      </select>
+    </div>
+    <div class="govuk-button-group">
+      <a href="cloneCalculation-save.html" type="submit" class="govuk-button" data-module="govuk-button ">Clone</a>
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.js"></script>
+
+{% endblock %}
