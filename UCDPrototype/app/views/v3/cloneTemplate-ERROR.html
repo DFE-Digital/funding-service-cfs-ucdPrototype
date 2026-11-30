@@ -1,0 +1,113 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+ Clone a template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+{{ govukBackLink({
+text: "Back",
+href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+<!-- grid-two-third -->
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+        <!---->
+        <div class="govuk-error-summary" data-module="govuk-error-summary">
+            <div role="alert">
+                <h2 class="govuk-error-summary__title">
+                    There is a problem
+                </h2>
+                <div class="govuk-error-summary__body">
+                    <ul class="govuk-list govuk-error-summary__list">
+                        <li>
+                            <a href="#fs-name"> Select a funding period to continue</a>
+                        </li>
+                        <li>
+                            <a href="#desc-char"> Add a description to continue</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!-- body start -->
+        <form class="form" action="" method="post">
+
+            <h1 class="govuk-heading-l govuk-!-margin-bottom-4">
+
+                <span class="govuk-caption-l">Templates</span>
+                Clone a template
+            </h1>
+
+
+            {% include "includes/templateDetails.html" %}
+            <p class="govuk-body govuk-!-margin-top-6 govuk-!-margin-bottom-6">
+                <span class="govuk-tag govuk-tag--grey">v0.1 Draft</span>
+            </p>
+            <!-- FP -->
+            <div class="govuk-form-group govuk-form-group--error">
+                <h2 class="govuk-label-wrapper">
+                    <label class="govuk-label govuk-label--m" for="fs-name">
+                        Select a funding period
+                    </label>
+                </h2>
+                <!-- hint text -->
+                <div id="fp-hint" class="govuk-hint" for="fsName">
+                    Start typing to select a funding period from the list
+                </div>
+                <p id="full-name-input-error" class="govuk-error-message">
+                    <span class="govuk-visually-hidden">Error:</span> Select a funding period to continue
+                </p>
+                <!-- autocomplete & select (include function) -->
+                <select class="govuk-select govuk-input--error" id="fs-name" name="fsName" aria-labelledby="fp-hint">
+                    {% include "includes/fundingPeriodList.html" %}
+                </select>
+            </div>
+
+            <!-- description -->
+            <div class="govuk-form-group govuk-character-count govuk-form-group--error"
+                data-module="govuk-character-count" data-maxlength="200">
+                <h2 class="govuk-label-wrapper">
+                    <label class="govuk-label govuk-label--m" for="desc-char">
+                        Add a template description
+                    </label>
+                </h2>
+                <div id="desc-char-hint" class="govuk-hint">
+                    Include information related to this template that might help you or other users later
+                </div>
+                <p id="full-name-input-error" class="govuk-error-message">
+                    <span class="govuk-visually-hidden">Error:</span> Add a description to continue
+                </p>
+                <textarea
+  class="govuk-textarea govuk-js-character-count govuk-input--error"
+  id="desc-char"
+  name="descChar"
+  rows="5"
+  aria-describedby="desc-char-hint"
+></textarea>
+                <div id="desc-char-info" class="govuk-hint govuk-character-count__message">
+                    You can enter up to 200 characters
+                </div>
+            </div>
+
+            <!-- button -->
+            <button type="submit" class="govuk-button" data-module="govuk-button" id="checkBtn">
+                Clone 
+            </button>
+        </form>
+        <!-- body end -->
+
+    </div>
+</div>
+
+<link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.js"></script>
+
+
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+CFS Home – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <!-- Home heading -->
+    <h1 class="govuk-heading-l">
+      Calculate Funding Service​
+    </h1>
+    <!-- Home body -->
+    <p class="govuk-body">Create funding calculations, verify their accuracy, and approve funding.</p>
+
+    <div class="govuk-!-padding-top-4"></div>
+    <!-- Manage templates card​ -->
+    <div class="dfe-grid-container">
+      <div class="dfe-card">
+        <div class="dfe-card-container">
+          <h2 class="govuk-heading-m">
+            <a href="templates.html"
+              class="govuk-link govuk-link--no-visited-state dfe-card-link--header">Manage templates​</a>
+          </h2>
+          <p>View existing funding templates, edit funding lines and create new templates.​</p>
+        </div>
+      </div>
+      <!-- Manage templates card Read Only -->
+      <div class="dfe-card">
+        <div class="dfe-card-container">
+          <h2 class="govuk-heading-m">
+            <a href="ro-templates.html"
+              class="govuk-link govuk-link--no-visited-state dfe-card-link--header">Manage templates ​</a>
+          </h2>
+          <p>View existing funding templates.​</p>
+        </div>
+      </div>
+      <!-- Manage specification card component -->
+      <div class="dfe-card">
+        <div class="dfe-card-container">
+          <h2 class="govuk-heading-m">
+            <a href="manageSpecifications.html"
+              class="govuk-link govuk-link--no-visited-state dfe-card-link--header">Specifications​</a>
+          </h2>
+          <p>Create and manage the specifications used to calculate funding.​</p>
+        </div>
+      </div>
+      <!-- Manage data​ card -->
+
+      <div class="dfe-card">
+        <div class="dfe-card-container">
+          <h2 class="govuk-heading-m">
+            <a href="manageData" class="govuk-link govuk-link--no-visited-state dfe-card-link--header">Data​</a>
+          </h2>
+          <p>Manage data source files or map them to datasets for a specification.​</p>
+        </div>
+      </div>
+      <!-- View results​​ card -->
+
+      <div class="dfe-card">
+        <div class="dfe-card-container">
+          <h2 class="govuk-heading-m">
+            <a href="viewResults" class="govuk-link govuk-link--no-visited-state dfe-card-link--header">Results​</a>
+          </h2>
+          <p>View results for providers and calculations.​</p>
+        </div>
+      </div>
+      <!-- Manage funding​​ card -->
+      <div class="dfe-card">
+        <div class="dfe-card-container">
+          <h2 class="govuk-heading-m">
+            <a href="manageFunding" class="govuk-link govuk-link--no-visited-state dfe-card-link--header">Funding​</a>
+          </h2>
+          <p>Approve and release allocations for statement and funding allocations.​</p>
+        </div>
+      </div>
+      <!--Permissions non admin-->
+      <div class="dfe-card">
+        <div class="dfe-card-container">
+          <h2 class="govuk-heading-m">
+            <a href="permissions.html"
+              class="govuk-link govuk-link--no-visited-state dfe-card-link--header">Permissions​</a>
+          </h2>
+          <p>View and manage your permissions for a funding stream.​</p>
+        </div>
+      </div>
+      <!--Permissions admin-->
+      <div class="dfe-card">
+        <div class="dfe-card-container">
+          <h2 class="govuk-heading-m">
+            <a href="cfsHomeAdmin.html"
+              class="govuk-link govuk-link--no-visited-state dfe-card-link--header">Permissions​</a>
+          </h2>
+          <p>View your permissions or manage user permissions for a funding stream you administer.​</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

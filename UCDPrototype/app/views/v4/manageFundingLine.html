@@ -1,0 +1,136 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+Edit a funding line – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+
+{{ govukBackLink({
+text: "Back",
+href: "manageFundingLineStructure.html"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+   
+
+    <h1 class="govuk-heading-l">
+      <span class="govuk-caption-l">Templates</span>
+      Edit a funding line
+    </h1>
+
+    {% include "includes/templateDetails.html" %}
+    <p class="govuk-body govuk-!-margin-top-6 govuk-!-margin-bottom-6">
+      <span class="govuk-tag govuk-tag--grey">v0.1 Draft</span>
+    </p>
+    <div class="govuk-form-group">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="fundingline-name">
+          Internal funding line name
+        </label>
+      </h2>
+      <div id="fundingline-name-hint" class="govuk-hint">
+       The name used in calculations, for example ‘Total funding line’
+      </div>
+      <input class="govuk-input govuk-!-width-two-thirds" id="fundingline-name" name="fundinglineName" type="text"
+        value="Funding line 0">
+    </div>
+    <div class="govuk-form-group">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="fundingline-external-name">
+         External funding line name
+        </label>
+      </h2>
+      <div id="fundingline-external-name-hint" class="govuk-hint">
+       The name used in the provider allocation statement, for example XxXx
+      </div>
+      <input class="govuk-input govuk-!-width-two-thirds" id="fundingline-external-name" name="fundinglineExternalName" type="text"
+        value="Payment allocation">
+    </div>
+    <div class="govuk-form-group">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="fundingline-id">
+          Funding line ID
+        </label>
+      </h2>
+      <input class="govuk-input govuk-!-width-one-quarter" id="fundingline-id" name="fundinglineId" type="text" value="0">
+    </div>
+
+     <div class="govuk-form-group">
+  <fieldset class="govuk-fieldset" aria-describedby="funding-type-hint">
+    <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+      <h2 class="govuk-fieldset__heading">
+        Funding line type
+      </h2>
+    </legend>
+
+    <div id="funding-type-hint" class="govuk-hint">
+      Select one option
+    </div>
+
+    <div class="govuk-radios" data-module="govuk-radios">
+      <div class="govuk-radios__item">
+        <input
+          class="govuk-radios__input"
+          id="funding-type-information"
+          name="fundingLineType"
+          type="radio"
+          value="Information"
+          checked
+        >
+        <label class="govuk-label govuk-radios__label" for="funding-type-information">
+          Information
+        </label>
+      </div>
+
+      <div class="govuk-radios__item">
+        <input
+          class="govuk-radios__input"
+          id="funding-type-payment"
+          name="fundingLineType"
+          type="radio"
+          value="Payment"
+          data-aria-controls="conditional-funding-type-payment"
+        >
+        <label class="govuk-label govuk-radios__label" for="funding-type-payment">
+          Payment
+        </label>
+      </div>
+
+      <div
+        class="govuk-radios__conditional govuk-radios__conditional--hidden"
+        id="conditional-funding-type-payment"
+      >
+        <div class="govuk-form-group">
+          <label class="govuk-label" for="funding-line-code">
+            Provide a funding line code (e.g. PSG-0001)
+          </label>
+          <input
+            class="govuk-input govuk-!-width-one-third"
+            id="funding-line-code"
+            name="fundingLineCode"
+            type="text"
+            autocomplete="off"
+            spellcheck="false" 
+          >
+        </div>
+      </div>
+    </div>
+  </fieldset>
+</div>
+    <div class="govuk-button-group">
+      <a href="manageFundingLineStructure-save.html" type="submit" class="govuk-button" data-module="govuk-button">Save</button>
+      <a href="deleteFundingline.html" type="submit" class="govuk-button govuk-button--warning"
+        data-module="govuk-button ">Delete</a>
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}

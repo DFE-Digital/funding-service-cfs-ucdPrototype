@@ -1,0 +1,109 @@
+pool:
+  vmImage: 'windows-latest'
+
+trigger:
+  branches:
+    include:
+    - main
+
+ 
+variables:
+   - group: 'Shared Infrastructure - Dev - v2'
+
+stages:
+- stage: TestandBuild
+  jobs:
+    - job: TestAndPublish
+      displayName: Test and publish ARM templates
+      steps:
+      - task: AzurePowerShell@4
+        displayName: 'Test ARM templates'
+        inputs:
+          azureSubscription: 'dfe-gov-uk ADO to CFS in Azure Dev'
+          scriptType: filePath
+          scriptPath: '$(System.DefaultWorkingDirectory)\Scripts\Test-ArmTemplate.ps1'
+          scriptArguments: -ResourceGroup 'rg-t1dv-cfs-v2' -BaseDirectory '$(System.DefaultWorkingDirectory)\ARMTemplates' -Verbose
+          azurePowerShellVersion: LatestVersion
+
+
+      - task: NodeTool@0
+        displayName: 'Use Node 20x'
+        inputs:
+          versionSpec: 20.x  
+
+      - task: Npm@1
+        displayName: 'npm install'
+        inputs:
+          workingDir: '$(Build.SourcesDirectory)\UCDPrototype'
+          verbose: false
+       
+
+      - task: Npm@1
+        displayName: 'npm custom'
+        inputs:
+          command: custom
+          workingDir: '$(Build.SourcesDirectory)\UCDPrototype'
+          verbose: false
+          customCommand: build
+        enabled: false
+        
+      - task: PublishPipelineArtifact@1
+        displayName: Publish Arm Templates Pipeline Artifact
+        inputs:
+          artifactName: 'UCDPrototype.ArmTemplates'
+          targetPath: '$(System.DefaultWorkingDirectory)\ARMTemplates'
+
+      - task: PublishPipelineArtifact@1
+        displayName: Publish Site Code Pipeline Artifact
+        inputs:
+          artifactName: 'UCDPrototype.UCDPrototypeCode'
+          targetPath: '$(System.DefaultWorkingDirectory)\UCDPrototype'
+      
+
+  
+- stage: DeployToDev
+  jobs:
+  - deployment: 'Deploy'
+    environment: dev
+    strategy:
+     runOnce:
+      deploy:
+       steps:
+       - task: AzureResourceManagerTemplateDeployment@3
+         inputs:
+           deploymentScope: 'Resource Group'
+           azureResourceManagerConnection: 'dfe-gov-uk ADO to CFS in Azure Dev'
+           subscriptionId: '50447d16-a210-4d55-a32f-59b416d50428'
+           action: 'Create Or Update Resource Group'
+           resourceGroupName: 'rg-t1dv-cfs-v2'
+           location: 'West Europe'
+           templateLocation: 'Linked artifact'
+           csmFile: '$(Pipeline.Workspace)/UCDPrototype.ArmTemplates/template.json'
+           csmParametersFile: '$(Pipeline.Workspace)/UCDPrototype.ArmTemplates/test-parameters.json'
+           deploymentMode: 'Incremental'
+           deploymentName: 'UCDPrototype'    
+       
+       - task: AzureRmWebAppDeployment@4
+         displayName: 'Azure App Service Deploy: app-t1dv-prototype-v2'
+         inputs:
+            azureSubscription: 'dfe-gov-uk ADO to CFS in Azure Dev'
+            appType: webAppLinux
+            WebAppName: 'app-t1dv-ucdprototype-v2'
+            packageForLinux: '$(Pipeline.Workspace)/UCDPrototype.UCDPrototypeCode'
+            RuntimeStack: 'NODE|20-lts'
+            StartupCommand: 'npm run dev'
+            AppSettings: '-NODE_ENV production -PASSWORD $(PASSWORD)'
+
+       - task: AzureAppServiceManage@0
+         displayName: 'Stop Service'
+         inputs:
+           azureSubscription: 'dfe-gov-uk ADO to CFS in Azure Dev'
+           Action: 'Stop Azure App Service'
+           WebAppName: 'app-t1dv-ucdprototype-v2'     
+
+       - task: AzureAppServiceManage@0
+         displayName: 'Start Service'
+         inputs:
+           azureSubscription: 'dfe-gov-uk ADO to CFS in Azure Dev'
+           Action: 'Start Azure App Service'
+           WebAppName: 'app-t1dv-ucdprototype-v2'     

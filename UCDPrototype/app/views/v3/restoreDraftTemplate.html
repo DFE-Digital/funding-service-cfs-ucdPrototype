@@ -1,0 +1,142 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+Restore a template version – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+
+{{ govukBackLink({
+text: "Back",
+href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">
+      <span class="govuk-caption-l">Templates</span>
+      Restore a template version
+    </h1>
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        <dl class="govuk-summary-list govuk-summary-list--no-border">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Template name
+            </dt>
+            <dd class="govuk-summary-list__value">
+              16 - 19 AY-2425
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Last updated on
+            </dt>
+            <dd class="govuk-summary-list__value">
+              20 Jun 2025, 12:34 PM
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Last updated by
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Rachel Smith
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+
+    <p class="govuk-body govuk-!-margin-bottom-6">
+      <span class="govuk-tag govuk-tag--grey">v0.2 Draft</span>
+    </p>
+
+    <!-- <p class="govuk-body">
+      <strong class="govuk-!-font-size-24">Description</strong><br>
+      {{ data['descChar'] or 'Placeholder description text -- some text about the template goes here.' }}
+    </p> -->
+
+    <h2 class="govuk-heading-m">Template description</h2>
+    <p class="govuk-body">
+      Placeholder description text -- some text about the template goes here.
+    </p>
+
+    <div class="govuk-form-group">
+      <label class="govuk-label govuk-label--m govuk-!-margin-top-6" for="fs-name"> Funding line structure</label>
+      <div id="fs-hint" class="govuk-hint" for="fsName">
+        Start typing to select a funding line or calculation
+      </div>
+      <!-- autocomplete & select (include function) -->
+      <select class="govuk-select" id="fs-name" name="fsName" aria-labelledby="fs-hint">
+
+        {% include "includes/fundingCalculation.html" %}
+      </select>
+    </div>
+  </div>
+</div>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <div class="govuk-button-group">
+
+      <a href="#" class="govuk-button govuk-button--secondary" data-module="govuk-button">View in full page
+      </a>
+    </div>
+
+    <div class="govuk-form-group govuk-!-margin-bottom-8">
+
+      <!-- add funding line -->
+      <div style="border: 2px dashed #b1b4b6; padding: 20px;  background: #f3f2f1;">
+        <a href="viewFundingLine.html">
+          <img src="/public/images/fundinglinetree.png" alt="Funding line structure diagram"
+            style="max-width: 50%; height: auto;"></a>
+
+      </div>
+    </div>
+      <div class="govuk-warning-text govuk-!-font-size-24">
+            <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+            <strong class="govuk-warning-text__text">
+                <span class="govuk-visually-hidden">Warning</span>
+                        Restoring this template version will replace the current template.
+            </strong>
+        </div>
+    <div class="govuk-form-group">
+      <fieldset class="govuk-fieldset" aria-describedby="confirm">
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+          <h3 class="govuk-fieldset__heading">
+            Declaration
+          </h3>
+        </legend>
+        <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+          <div class="govuk-checkboxes__item">
+            <input class="govuk-checkboxes__input" id="checkbox" name="checkbox1" type="checkbox" value="carcasses">
+            <label class="govuk-label govuk-checkboxes__label" for="checkbox">
+              This action cannot be undone.
+            </label>
+          </div>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="govuk-button-group">
+      <a href="restoreDraftTemplate-Success" class="govuk-button" data-module="govuk-button">Restore</a>
+
+    </div>
+
+  </div>
+
+</div>
+
+<link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.js"></script>
+
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+  Manage funding – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <!-- Manage funding​ heading -->
+      <h1 class="govuk-heading-l">
+        Manage funding​
+      </h1>
+      <!-- Manage funding​ body -->
+      <p class="govuk-body">Approve statement and funding allocations.​​</p>
+
+      <div class="govuk-!-padding-top-4"></div>
+      
+      <!-- Approve funding​​ heading -->
+      <div class="dfe-grid-container">
+        <div class="dfe-card">
+            <div class="dfe-card-container">
+              <h2 class="govuk-heading-m">
+                  <a href="ApproveFunding" class="govuk-link govuk-link--no-visited-state dfe-card-link--header">Approve funding​​</a>
+              </h2>
+              <p>Approve allocations for funding.​​</p>
+            </div>
+        </div>
+      <!-- Manage releases​​ heading -->
+        <div class="dfe-card">
+            <div class="dfe-card-container">
+              <h2 class="govuk-heading-m">
+                  <a href="#" class="govuk-link govuk-link--no-visited-state dfe-card-link--header">Manage releases​​</a>
+              </h2>
+              <p>Release allocations for statement of funding.​​</p>
+            </div>
+        </div>
+    </div>
+  </div>
+
+{% endblock %}

@@ -1,0 +1,82 @@
+//
+// For guidance on how to add CSS and SCSS see:
+// https://prototype-kit.service.gov.uk/docs/adding-css-javascript-and-images
+// 
+
+// Add extra styles here
+
+// DfE Frontend
+@import 'node_modules/dfe-frontend/packages/dfefrontend';
+
+.govuk-width-container {
+  @include govuk-width-container;
+}
+
+.govuk-header__link .govuk-header__logotype {
+  height: 30px;
+}
+
+.govuk-header__link:focus .govuk-header__logotype {
+  content: url(/public/images/department-for-education_black.png);
+  height: 30px;
+}
+
+
+// DfE Frontend - custom styles
+.govuk-accordion__show-all {
+  margin-left: 10px;
+}
+
+.show-filter .last-updated-on {
+  white-space: pre-line;
+}
+
+.button-color {
+  background-color: #1d70b8;
+  border: none;
+  color: white;
+
+  &:hover,
+  &:focus {
+    background-color: #003078;
+    color: white;
+  }
+
+  width: auto;
+  height: 38px;
+}
+
+.govuk-heading-l {
+  font-size: 36px;
+}
+.text-section {
+  text-align: left;
+}
+
+.govuk-width-container-override {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    padding-left: 30px;
+    padding-right: 30px;
+}
+.govuk-inset-text-override {
+        border-left-color: govuk-colour('orange');
+        background-color: #f4773833;
+    }
+    .loader {
+  border: 12px solid #b1b4b6; /* GOV.UK grey */
+  border-top: 12px solid #1d70b8; /* GOV.UK blue */
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  animation: spin 1s linear infinite;
+  margin: 30px auto;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

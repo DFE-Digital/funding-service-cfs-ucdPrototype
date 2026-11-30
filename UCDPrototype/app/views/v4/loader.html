@@ -1,0 +1,29 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+Loader – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+
+{% endblock %}
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <div class="loader" role="status" aria-live="polite" aria-label="Loading"></div>
+    <h1 class="govuk-heading-m govuk-!-text-align-centre">
+      Loading available funding streams and periods
+    </h1>
+  </div>
+</div>
+
+<script>
+  setTimeout(() => {
+    window.location.href = "createTemplate.html"; // Replace with your actual destination
+  }, 3000);
+</script>
+
+{% endblock %}

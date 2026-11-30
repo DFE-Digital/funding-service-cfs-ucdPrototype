@@ -1,0 +1,46 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+  View your permissions – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+  {{ govukBackLink({
+  text: "Back",
+  href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    
+    <!-- body start -->
+    <h1 class="govuk-heading-l">
+      {{ data['fsName'] }}
+    </h1>
+    <!-- No admin available -->
+    <p class="govuk-body">To get a new permission for this funding stream,<br/><a class="govuk-link" href="https://dfe.service-now.com/ithelpcentre?id=sc_cat_item&sys_id=f67e66541bf79dd0b192ec69b04bcb70&referrer=recent_items" target="_blank">make a CFS work request (opens in new tab)</a> at the IT Help Centre. An administrator will be allocated to this funding stream soon.</p>
+    <p>CFS users cannot update their own permissions.</p>
+
+    <!-- h2 heading -->
+    <h2 class="govuk-heading-m">
+      View your permissions
+    </h2>
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <!-- permission table -->
+    {% include "includes/permissionList.html" %}
+    <!-- button -->
+    <a class="govuk-button" href="permissions.html" data-module="govuk-button">Change funding stream</a>
+    <!-- body end -->
+
+  </div>
+</div>
+
+{% endblock %}

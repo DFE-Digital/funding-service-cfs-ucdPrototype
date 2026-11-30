@@ -1,0 +1,426 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+Edit a calculation – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+
+{{ govukBackLink({
+text: "Back",
+href: "manageFundingLineStructure.html"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">
+      <span class="govuk-caption-l">Templates</span>
+      Edit a calculation
+    </h1>
+
+    {% include "includes/templateDetails.html" %}
+    <p class="govuk-body govuk-!-margin-top-6 govuk-!-margin-bottom-6">
+      <span class="govuk-tag govuk-tag--grey">v0.1 Draft</span>
+    </p>
+    <div class="govuk-form-group">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="event-name">
+          Internal calculation name
+        </label>
+      </h2>
+      <div id="fundingline-name-hint" class="govuk-hint">
+      The name used in CFS, for example xXxX
+      </div>
+      <input class="govuk-input govuk-!-width-two-thirds" id="event-name" name="eventName" type="text"
+        value="Students_Post 16 Funded Places_Value">
+    </div>
+    <div class="govuk-form-group">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="event-name">
+          External calculation name (optional)
+        </label>
+      </h2>
+      <div id="fundingline-name-hint" class="govuk-hint">
+       The name providers see in allocation statements, for example xXxX
+      </div>
+      <input class="govuk-input govuk-!-width-two-thirds" id="event-name" name="eventName" type="text"
+        value="Students_Post 16 Funded Places_Value">
+    </div>
+    <div class="govuk-form-group">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="event-name1">
+          Calculation ID
+        </label>
+      </h2>
+      <input class="govuk-input govuk-!-width-one-quarter" id="event-name1" name="eventName1" type="text" value="1">
+    </div>
+    <div class="govuk-form-group">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="event-name2">
+          Formula text (optional)
+        </label>
+      </h2>
+      <input class="govuk-input govuk-!-width-one-quarter" id="event-name2" name="eventName2" type="text" value="">
+    </div>
+
+    <!-- Calculation type -->
+    <div class="govuk-form-group govuk-!-width-two-thirds">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="fs-name">
+          Calculation type
+        </label>
+      </h2>
+      <!-- hint text -->
+      <div id="fs-hint" class="govuk-hint" for="fsName">
+        Start typing to select an option from the list
+      </div>
+      <!-- autocomplete & select (include function) -->
+      <select class="govuk-select" id="fs-name" name="fsName" aria-labelledby="fs-hint" onchange="updateFields();">
+        <option value=""></option>
+        <option value="Cash">Cash</option>
+        <option value="Adjustment">Adjustment</option>
+        <option value="Rate">Rate</option>
+        <option value="Pupil number">Pupil number</option>
+        <option value="Number">Number</option>
+        <option value="Weighting">Weighting</option>
+        <option value="Boolean">Boolean</option>
+        <option value="Enum">Enum</option>
+      </select>
+
+    </div>
+    <!-- Inset text for calculation type -->
+    <div class="govuk-inset-text" id="inset-text" style="display:none;">
+      The way the value type should show is <strong>Currency</strong></div>
+    <!-- Inset text for Boolean -->
+    <div class="govuk-inset-text" id="inset-text1" style="display:none;">
+      The way the value type should show is <strong>Boolean</strong></div>
+    <!-- Inset text for Enum -->
+    <div class="govuk-inset-text" id="inset-text2" style="display:none;">
+      The way the value type should show is <strong>String</strong></div>
+    <!-- Enamum input field -->
+    <div class="govuk-form-group" style="display:none;" id="enum-input-field">
+      <label class="govuk-label  govuk-label--m" for="enum-value">
+     Allowed enum value
+      </label>
+       <img src="/public/images/Enum.svg" class=" govuk-!-margin-bottom-2" alt="Allowed enum value"><br/>
+              
+      <input class="govuk-input govuk-input--width-20" id="enum-value" name="enumValue" type="text" />
+      <button type="button" class="govuk-button govuk-button--secondary" data-module="govuk-button" onclick="addEnumValue()">
+      Add
+      </button>
+      <div id="enum-values-list" style="margin-top: 15px;"></div>
+    </div>
+
+    <!--Enum Aggregation text-->
+    <div class="govuk-inset-text" id="inset-text3" style="display:none;">
+      The aggregation type for enum is <strong>none</strong></div>
+    <!--Boolean Aggregation text-->
+    <div class="govuk-inset-text" id="inset-text4" style="display:none;">
+      The aggregation type for Boolean is <strong>none</strong></div>
+    <!--Value Type -->
+    <div class="govuk-form-group govuk-!-width-two-thirds" style="display:none;">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="valueType">
+          Select value type
+        </label>
+      </h2>
+      <!-- hint text -->
+      <div id="valueType-hint" class="govuk-hint" for="valueType">
+        Start typing to select an option from the list
+      </div>
+      <!-- autocomplete & select (include function) -->
+      <select class="govuk-select" id="valueType" name="valueType" aria-labelledby="valueType-hint">
+        <option value=""></option>
+        <option value="Number">Number</option>
+        <option value="Currency">Currency</option>
+      </select>
+    </div>
+    <!-- Aggregation type -->
+    <div class="govuk-form-group govuk-!-width-two-thirds" id="Aggregation">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="fp-name">
+          Aggregation type
+        </label>
+      </h2>
+      <!-- hint text -->
+      <div id="fp-hint" class="govuk-hint" for="fpName">
+       Start typing to select an option from the list
+      </div>
+      <!-- autocomplete & select (include function) -->
+      <select class="govuk-select" id="fp-name" name="fpName" aria-labelledby="fp-hint"
+        onchange="updateAggregationFields();">
+        <option value=""></option>
+        <option value="None">None</option>
+        <option value="Average">Average</option>
+        <option value="Sum">Sum</option>
+        <option value="Group rate">Group rate</option>
+        <option value="Percentage change between A and B">Percentage change between A and B</option>
+      </select>
+    </div>
+    <!-- Numerator and Denominator fields, shown/hidden based on aggregation type -->
+    <div class="govuk-form-group govuk-!-width-two-thirds" style="display:none;">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="numerator">
+          Select numerator calculation
+        </label>
+      </h2>
+      <!-- hint text -->
+      <div id="numerator-hint" class="govuk-hint" for="numerator">
+         Start typing to select an option from the list
+      </div>
+      <!-- autocomplete & select (include function) -->
+      <select class="govuk-select " id="numerator" name="numerator" aria-labelledby="numerator-hint">
+        <option value=""></option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+      </select>
+    </div>
+    <!-- Denominator field -->
+    <div class="govuk-form-group govuk-!-width-two-thirds" style="display:none;">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="denominator">
+          Select denominator calculation
+        </label>
+      </h2>
+      <!-- hint text -->
+      <div id="denominator-hint" class="govuk-hint" for="denominator">
+        Start typing to select an option from the list
+      </div>
+      <!-- autocomplete & select (include function) -->
+      <select class="govuk-select" id="denominator" name="denominator" aria-labelledby="denominator-hint">
+        <option value=""></option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+      </select>
+    </div>
+
+    <!-- Percentage change between A and B -->
+
+    <div class="govuk-form-group govuk-!-width-two-thirds">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="CalA">
+          Calculation A
+        </label>
+      </h2>
+      <!-- hint text -->
+      <div id="CalA-hint" class="govuk-hint" for="CalA">
+       Start typing to select an option from the list
+      </div>
+      <!-- autocomplete & select (include function) -->
+      <select class="govuk-select " id="CalA" name="CalA" aria-labelledby="CalA-hint">
+        <option value=""></option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+      </select>
+    </div>
+    <!-- cal B field -->
+    <div class="govuk-form-group govuk-!-width-two-thirds">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="CalB">
+          Calculation B
+        </label>
+      </h2>
+      <!-- hint text -->
+      <div id="CalB-hint" class="govuk-hint" for="CalB">
+        Start typing to select an option from the list
+      </div>
+      <!-- autocomplete & select (include function) -->
+      <select class="govuk-select" id="CalB" name="CalB" aria-labelledby="CalB-hint">
+        <option value=""></option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+      </select>
+    </div>
+    <!-- Cal c -->
+    <div class="govuk-form-group govuk-!-width-two-thirds">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="aggregation-type">
+          Calculation aggregation type
+        </label>
+      </h2>
+      <!-- hint text -->
+      <div id="aggregation-type-hint" class="govuk-hint" for="aggregation-type">
+        Start typing to select an option from the list
+      </div>
+      <!-- autocomplete & select (include function) -->
+      <select class="govuk-select" id="aggregation-type" name="aggregation-type"
+        aria-labelledby="aggregation-type-hint">
+        <option value=""></option>
+        <option value="Average">Average</option>
+        <option value="Sum">Sum</option>
+      </select>
+    </div>
+    <!-- Button -->
+    <div class="govuk-button-group">
+      <a href="manageCalculation-save.html" id="saveButton" class="govuk-button" data-module="govuk-button">Save </a>
+     
+      <a href="deleteCalculation.html" class="govuk-button govuk-button--warning" data-module="govuk-button ">Delete
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.js"></script>
+
+<script>
+  function updateFields() {
+    var inset = document.getElementById('inset-text');
+    var valueType = document.getElementById('valueType');
+
+    // Try select first, then possible replacement input
+    var sel = document.getElementById('fs-name') || document.querySelector('select[name="fsName"]');
+    var alt = document.querySelector('input[name="fsName"]') || document.querySelector('input[class*="autocomplete"]');
+    var v = '';
+    if (sel) v = sel.value || '';
+    else if (alt) v = alt.value || '';
+
+    var lowerVal = v.toString().trim().toLowerCase();
+    console.log('updateFields: value=' + v + ', lowerVal=' + lowerVal);
+
+    // Show inset for Cash
+    if (inset) {
+      inset.style.display = (lowerVal === 'cash') ? 'block' : 'none';
+      console.log('inset display set to:', inset.style.display);
+    }
+    // Show inset for Boolean
+    var inset1 = document.getElementById('inset-text1');
+    if (inset1) {
+      inset1.style.display = (lowerVal === 'boolean') ? 'block' : 'none';
+      // Hide aggregation type when Boolean is selected
+
+      // var inset4 = document.getElementById('inset-text4');
+
+      // inset4.style.display = (lowerVal === 'boolean') ? 'block' : 'none';
+      //      var aggregation = document.getElementById('Aggregation');
+
+      // aggregation.style.display = (lowerVal === 'boolean') ? 'none' : 'block';
+
+      console.log('inset4 display set to:', inset1.style.display);
+    }
+    // Show inset for Enum
+    var inset2 = document.getElementById('inset-text2');
+    if (inset2) {
+      inset2.style.display = (lowerVal === 'enum') ? 'block' : 'none';
+      document.getElementById('Aggregation').style.display = (lowerVal === 'enum') ? 'none' : 'block'; // Hide aggregation type when Enum is selected
+      var inset3 = document.getElementById('inset-text3');
+
+      inset3.style.display = (lowerVal === 'enum') ? 'block' : 'none';
+
+      console.log('inset2 display set to:', inset2.style.display);
+    }
+    // Enum input field
+    var enumInputField = document.getElementById('enum-input-field');
+    if (enumInputField) {
+      enumInputField.style.display = (lowerVal === 'enum') ? 'block' : 'none';
+      console.log('enum-input-field display set to:', enumInputField.style.display);
+    }
+    // Show valueType field for Weighting
+    if (valueType) {
+      var valueTypeParent = valueType.closest('.govuk-form-group');
+      if (valueTypeParent) {
+        valueTypeParent.style.display = (lowerVal === 'weighting') ? 'block' : 'none';
+        console.log('valueType parent display set to:', valueTypeParent.style.display);
+      }
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    updateFields();
+    updateAggregationFields();
+
+    // Attach to fs-name select
+    var sel = document.getElementById('fs-name') || document.querySelector('select[name="fsName"]');
+    if (sel) sel.addEventListener('change', updateFields);
+
+    // Attach to potential autocomplete input replacements for fs-name
+    var altInputs = document.querySelectorAll('input[name="fsName"], input[class*="autocomplete"]');
+    altInputs.forEach(function (i) { i.addEventListener('input', updateFields); i.addEventListener('change', updateFields); });
+
+    // Attach to fp-name select
+    var selFp = document.getElementById('fp-name') || document.querySelector('select[name="fpName"]');
+    if (selFp) selFp.addEventListener('change', updateAggregationFields);
+
+    // Attach to potential autocomplete input replacements for fp-name
+    var altInputsFp = document.querySelectorAll('input[name="fpName"], input[class*="autocomplete"]');
+    altInputsFp.forEach(function (i) { i.addEventListener('input', updateAggregationFields); i.addEventListener('change', updateAggregationFields); });
+
+    // As a fallback, observe changes (for JS widgets that replace elements)
+    try {
+      var container = document.querySelector('#fs-name') ? document.getElementById('fs-name').parentNode : document.body;
+      var mo = new MutationObserver(function () { updateFields(); });
+      mo.observe(container, { childList: true, subtree: true, characterData: true });
+
+      var containerFp = document.querySelector('#fp-name') ? document.getElementById('fp-name').parentNode : document.body;
+      var moFp = new MutationObserver(function () { updateAggregationFields(); });
+      moFp.observe(containerFp, { childList: true, subtree: true, characterData: true });
+    } catch (e) {
+      // MutationObserver may not be available in very old browsers — ignore
+    }
+  });
+
+  // Show/hide numerator and denominator fields based on aggregation type
+  function updateAggregationFields() {
+    var sel = document.getElementById('fp-name') || document.querySelector('select[name="fpName"]');
+    if (!sel) return;
+
+    // Find numerator and denominator containers
+    var containers = document.querySelectorAll('.govuk-form-group');
+    var numeratorDiv = null;
+    var denominatorDiv = null;
+    var calADiv = null;
+    var calBDiv = null;
+    var aggregationTypeDiv = null;
+
+    containers.forEach(function (cont) {
+      if (cont.querySelector('#numerator')) numeratorDiv = cont;
+      if (cont.querySelector('#denominator')) denominatorDiv = cont;
+      if (cont.querySelector('#CalA')) calADiv = cont;
+      if (cont.querySelector('#CalB')) calBDiv = cont;
+      if (cont.querySelector('#aggregation-type')) aggregationTypeDiv = cont;
+    });
+
+    var alt = document.querySelector('input[name="fpName"]') || document.querySelector('input[class*="autocomplete"]');
+    var v = '';
+    if (sel) v = sel.value || '';
+    else if (alt) v = alt.value || '';
+
+    var lowerVal = v.toString().trim().toLowerCase();
+    console.log('updateAggregationFields: value=' + v + ', lowerVal=' + lowerVal);
+
+    // Show numerator and denominator for Group rate
+    if (lowerVal === 'group rate') {
+      if (numeratorDiv) numeratorDiv.style.display = 'block';
+      if (denominatorDiv) denominatorDiv.style.display = 'block';
+      if (calADiv) calADiv.style.display = 'none';
+      if (calBDiv) calBDiv.style.display = 'none';
+      if (aggregationTypeDiv) aggregationTypeDiv.style.display = 'none';
+    }
+    // Show Cal A, Cal B, and Aggregation type for Percentage change between A and B
+    else if (lowerVal === 'percentage change between a and b') {
+      if (numeratorDiv) numeratorDiv.style.display = 'none';
+      if (denominatorDiv) denominatorDiv.style.display = 'none';
+      if (calADiv) calADiv.style.display = 'block';
+      if (calBDiv) calBDiv.style.display = 'block';
+      if (aggregationTypeDiv) aggregationTypeDiv.style.display = 'block';
+    }
+    // Hide all for other options
+    else {
+      if (numeratorDiv) numeratorDiv.style.display = 'none';
+      if (denominatorDiv) denominatorDiv.style.display = 'none';
+      if (calADiv) calADiv.style.display = 'none';
+      if (calBDiv) calBDiv.style.display = 'none';
+      if (aggregationTypeDiv) aggregationTypeDiv.style.display = 'none';
+    }
+  }
+
+</script>
+{% endblock %}

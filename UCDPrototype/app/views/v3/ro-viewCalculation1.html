@@ -1,0 +1,104 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+Edit a calculation – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+
+{{ govukBackLink({
+text: "Back",
+href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% include "includes/ReadOnly.html" %}
+    <h1 class="govuk-heading-l">
+      <span class="govuk-caption-l">Templates</span>
+      View a calculation
+    </h1>
+    <h2 class="govuk-heading-m govuk-!-margin-top-6 govuk-!-margin-bottom-6">
+      Template name: 16 - 19 AY-2324
+    </h2>
+    <p class="govuk-body govuk-!-margin-top-6 govuk-!-margin-bottom-6">
+      <span class="govuk-tag govuk-tag--grey">v0.1 Draft</span>
+    </p>
+    <!-- Funding line read only summary view -->
+    <dl class="govuk-summary-list">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Calculation name
+        </dt>
+        <dd class="govuk-summary-list__value">
+          Students_Post 16 Funded Places_Value
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Calculation ID
+        </dt>
+        <dd class="govuk-summary-list__value">
+          1
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Formula text (optional)
+        </dt>
+        <dd class="govuk-summary-list__value">
+
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Calculation type
+        </dt>
+        <dd class="govuk-summary-list__value">
+          Weighting
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Value type
+        </dt>
+        <dd class="govuk-summary-list__value">
+          Currency
+        </dd>
+      </div>
+      
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Aggregation type
+      
+        </dt>
+        <dd class="govuk-summary-list__value">
+          Group rate
+        </dd>
+      </div>
+  <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Numerator calculation
+      
+        </dt>
+        <dd class="govuk-summary-list__value">
+          1
+        </dd>
+      </div>
+        <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Denominator calculation
+        </dt>
+        <dd class="govuk-summary-list__value">
+          2
+        </dd>
+      </div>
+    </dl>
+  
+</div>
+
+{% endblock %}

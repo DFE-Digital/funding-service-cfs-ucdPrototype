@@ -1,0 +1,96 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+View or change a user’s permissions – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+{{ govukBackLink({
+text: "Back",
+href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+<!-- grid-two-third -->
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <!-- Error Summary -->
+    <div class="govuk-error-summary" data-module="govuk-error-summary">
+      <div role="alert">
+        <h2 class="govuk-error-summary__title">
+          There is a problem
+        </h2>
+        <div class="govuk-error-summary__body">
+          <ul class="govuk-list govuk-error-summary__list">
+            <li>
+              <a href="#fp-name">Select a user to continue</a>
+            </li>
+            <li>
+              <a href="#fs-name">Select a funding stream to continue</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <!-- body start -->
+    <form class="form" action="" method="post">
+      <h1 class="govuk-heading-l">
+        View or change a user’s permissions
+      </h1>
+      <div class="govuk-form-group govuk-form-group--error">
+        <h2 class="govuk-label-wrapper">
+          <label class="govuk-label govuk-label--m" for="fp-name">
+            Select a user
+          </label>
+        </h2>
+        <!-- hint text -->
+        <div id="fp-hint" class="govuk-hint" for="fpName">
+          Start typing to select from a list of current CFS users.
+        </div>
+        <p id="fpName" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> Select a user to continue
+        </p>
+        <!-- autocomplete & select (include function) -->
+        <select class="govuk-select" id="fp-name" name="fpName" aria-labelledby="fp-hint">
+          {% include "includes/fundingUserList.html" %}
+        </select>
+      </div>
+
+
+      <div class="govuk-form-group govuk-form-group--error">
+        <h2 class="govuk-label-wrapper">
+          <label class="govuk-label govuk-label--m" for="fs-name">
+            Select a funding stream
+          </label>
+        </h2>
+        <!-- hint text -->
+        <div id="fs-hint" class="govuk-hint" for="fsName">
+          Start typing to select a funding stream you administer.
+        </div>
+        <!-- autocomplete & select (include function) -->
+        <p id="fsName" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> Select a funding stream to continue
+        </p>
+        <select class="govuk-select" id="fs-name" name="fsName" aria-labelledby="fs-hint">
+          {% include "includes/fundingStreamList.html" %}
+        </select>
+      </div>
+
+      <!-- button -->
+      <button type="submit" class="govuk-button" data-module="govuk-button">
+        Go to permissions
+      </button>
+    </form>
+    <!-- body end -->
+
+  </div>
+</div>
+
+<link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.js"></script>
+
+{% endblock %}

@@ -1,0 +1,152 @@
+{% extends "layouts/fullPagelayout.html" %}
+
+{% block pageTitle %}
+Add a funding line structure – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+
+{% block content %}
+
+
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-full govuk-width-container-override">
+        <div class="govuk-form-group  govuk-!-width-one-half">
+            <h1 class="govuk-label-wrapper">
+                <label class="govuk-label govuk-label--l" for="fs-name">
+                      Funding line structure
+                </label>
+            </h1>
+            <!-- hint text -->
+            <!-- <div id="fs-hint" class="govuk-hint" for="fsName">
+                Start typing to show options
+            </div> -->
+            <h2 class="govuk-label-wrapper">
+                <label class="govuk-label" for="fs-name">
+                    Start typing to select a funding line or calculation
+                </label>
+            </h2>
+            <!-- autocomplete & select (include function) -->
+            <select class="govuk-select" id="fs-name" name="fsName" aria-labelledby="fs-name">
+
+                {% include "includes/fundingCalculation.html" %}
+            </select>
+        </div>
+        <div class="govuk-button-group">
+            <button type="button" class="govuk-button govuk-button--secondary " data-module="govuk-button"
+                onclick="showFundingLineDiagram()">Add a new funding line</button>
+            <script>
+                function showFundingLineDiagram() {
+                    // Show the diagram
+                    document.getElementById('funding-line-structure-diagram').classList.remove('govuk-visually-hidden');
+                    // Hide the <p>
+                    document.getElementById('preview').style.display = 'none';
+                }
+            </script>
+            <button type="submit" class="govuk-button govuk-button--secondary" 
+                data-module="govuk-button">Undo
+            </button>
+            <button type="submit" class="govuk-button govuk-button--secondary" data-module="govuk-button">Redo
+            </button>
+            <button type="submit" class="govuk-button govuk-button--secondary" data-module="govuk-button">Zoom in
+            </button>
+            <button type="submit" class="govuk-button govuk-button--secondary" data-module="govuk-button">Zoom out
+            </button>
+            <button type="submit" class="govuk-button govuk-button--secondary" data-module="govuk-button">Fit to frame
+            </button>
+            <a href="manageFundingLineStructure.html" class="govuk-button govuk-button--secondary" data-module="govuk-button">Exit full page
+            </a>
+        </div>
+
+        <div class="govuk-form-group govuk-!-margin-bottom-8">
+            <div id="preview" style="border: 2px dashed #b1b4b6; padding: 40px;  background: #f3f2f1;">
+                <p class="govuk-body govuk-!-margin-bottom-0 govuk-!-text-align-left" style="color: #505a5f;">Add a funding line to view the structure</p>
+
+            </div>
+            <!-- add funding line -->
+            <div class="govuk-visually-hidden" id="funding-line-structure-diagram"
+                style="border: 2px dashed #b1b4b6; padding: 20px;  background: #f3f2f1;">
+
+                <div style="border:2px solid #f2f2f2; padding:15px 15px 18px 15px; background:#ffffff; width:40%">
+                    <div class="govuk-!-font-size-24" style="background-color:#003A69; padding:15px;">
+
+                        <a class="govuk-link govuk-link--inverse" href="manageFundingline.html">Edit: Funding line 0</a>
+                    </div>
+                    <!-- <p>Information</p> -->
+                    <p class="govuk-body govuk-!-padding-top-4">Type - Information</p>
+                    <div class="govuk-button-group govuk-!-margin-bottom-0 govuk-!-margin-top-3">
+
+                        <button class="govuk-button govuk-button--secondary  govuk-!-margin-bottom-0" id="addFundingBtn"
+                            onclick="showFundingLineDiagram1()">Add funding line</button>
+                        <button class="govuk-button govuk-button--secondary  govuk-!-margin-bottom-0" id="addCalcBtn"
+                            onclick="showFundingLineDiagram2()">Add calculation</button>
+                    </div>
+                </div>
+                <div class="govuk-visually-hidden" id="funding-line-structure-diagram1"
+                    style="border:2px solid #f2f2f2; padding:15px 15px 18px 15px; background:#ffffff; width:40%">
+
+                    <div class="govuk-!-font-size-24" style="background-color:#003A69; padding:15px;">
+                        <a class="govuk-link govuk-link--inverse" href="#">Edit: Funding line 1</a>
+                    </div>
+                    <p class="govuk-body govuk-!-padding-top-4">Type - Payment(899011)</p>
+                    <div class="govuk-button-group govuk-!-margin-bottom-0 govuk-!-margin-top-3">
+
+                        <button class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0"
+                            id="addFundingBtn">Add funding
+                            line</button>
+                        <button class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0" id="addCalcBtn">Add
+                            calculation</button>
+
+                    </div>
+                </div>
+
+                <div class="govuk-visually-hidden" id="funding-line-structure-diagram2"
+                    style="border:2px solid #f2f2f2; padding:15px 15px 18px 15px; background:#ffffff; width:40%">
+
+                    <div class="govuk-!-font-size-24" style="background-color:#1d70bb; padding:15px;">
+                        <a class="govuk-link govuk-link--inverse" href="manageCalculation.html">Edit: Calculation 1</a>
+                    </div>
+
+                    <p class="govuk-body govuk-!-padding-top-4">Type - Cash(Currency)</p>
+                    <div class="govuk-button-group govuk-!-margin-bottom-0 govuk-!-margin-top-3">
+                        <button class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 "
+                            id="addCalcBtn">Add
+                            calculation</button>
+
+                    </div>
+                </div>
+            </div>
+            <!-- <div 
+                style="border: 2px dashed #b1b4b6; padding: 20px;  background: #f3f2f1;"> -->
+            <!-- <img src="/public/images/Fundingline.svg" alt="Funding line structure diagram"
+                    style="max-width: 30%; height: auto;"> -->
+
+            <!-- </div> -->
+            <script>
+                function showFundingLineDiagram1() {
+                    // Show the diagram
+                    document.getElementById('funding-line-structure-diagram1').classList.remove('govuk-visually-hidden');
+                    // Hide the <p>
+                    // document.getElementById('preview').style.display = 'none';
+                }
+            </script>
+            <script>
+                function showFundingLineDiagram2() {
+                    // Show the diagram
+                    document.getElementById('funding-line-structure-diagram2').classList.remove('govuk-visually-hidden');
+                    // Hide the <p>
+                    // document.getElementById('preview').style.display = 'none';
+                }
+            </script>
+        </div>
+        <a href="saveTemplatesDraft.html" type="submit" class="govuk-button govuk-button--primary"
+            data-module="govuk-button">Continue
+        </a>
+
+    </div>
+</div>
+
+<link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.js"></script>
+
+{% endblock %}

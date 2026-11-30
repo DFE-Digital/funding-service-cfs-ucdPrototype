@@ -1,0 +1,47 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+Manage templates – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+{{ govukBackLink({
+text: "Back",
+href: "CFSHome.html"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+<!-- grid-two-third -->
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <!-- body start -->
+    <form class="form" action="" method="post">
+      <h1 class="govuk-heading-l">
+       Manage templates
+      </h1>
+      <!-- Home body -->
+      <p class="govuk-body govuk-!-margin-bottom-6">Create a funding template, view existing templates and edit funding lines.</p>
+
+      <!-- button -->
+      <a href="loader.html" class="govuk-button" data-module="govuk-button" id="checkBtn1">
+        Create a template
+      </a>
+    </form>
+    <!-- body end -->
+  </div>
+</div>
+<!-- The MOJ filter component does not include a show/hide button by default.
+    To add a show/hide toggle, you need to implement it yourself. 
+    Example below adds a button to toggle filter visibility. -->
+
+{% include "includes/templatesFilter.html" %}
+
+<link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.js"></script>
+
+
+{% endblock %}

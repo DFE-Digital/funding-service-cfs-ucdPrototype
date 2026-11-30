@@ -1,0 +1,40 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+Template publishing failed – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+
+{{ govukBackLink({
+text: "Back",
+href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">
+      Template publishing failed
+    </h1>
+
+    {% include "includes/templateDetails.html" %}
+    <p class="govuk-body">
+      This template does not have a valid payment funding line.
+      </p>
+      <p class="govuk-body"> You must:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>set the <strong>parent funding line</strong> type to ‘payment’ instead of ‘information’</li>
+      <li>ensure any <strong>nested calculations</strong> are marked as ‘cash’</li>
+
+    </ul>
+    <a href="manageFundingLineStructure.html" type="submit" class="govuk-button govuk-button--primary govuk-!-margin-top-6"
+      data-module="govuk-button">Edit funding lines
+    </a>
+  </div>
+</div>
+  {% endblock %}

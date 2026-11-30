@@ -1,0 +1,79 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+Create Templates – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+{{ govukBackLink({
+text: "Back",
+href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+<!-- grid-two-third -->
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <!-- body start -->
+     
+    {% include "includes/ReadOnly.html" %}
+
+    <h1 class="govuk-heading-l govuk-!-margin-bottom-4">
+      <span class="govuk-caption-l">Templates</span>
+      View template version history
+    </h1>
+
+    {% include "includes/templateDetails.html" %}
+    <!-- body end -->
+  </div>
+</div>
+<!-- <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible"> -->
+<!-- The MOJ filter component does not include a show/hide button by default.
+    To add a show/hide toggle, you need to implement it yourself. 
+    Example below adds a button to toggle filter visibility. -->
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <div class="moj-filter-layout">
+      <div class="moj-filter-layout__filter">
+        {% include "includes/templateshistoryFilter.html" %}
+      </div>
+      <div class="moj-filter-layout__content">
+        <table class="govuk-table">
+          <caption class="govuk-table__caption govuk-table__caption--s govuk-!-padding-bottom-2">Template version
+            history
+          </caption>
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header">Version</th>
+              <th scope="col" class="govuk-table__header">Status</th>
+              <th scope="col" class="govuk-table__header">Last updated on</th>
+              <th scope="col" class="govuk-table__header">Last updated by</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            <tr class="govuk-table__row">
+              <td scope="row" class="govuk-table__header"><a href="#"
+                  class="govuk-link">v0.1</a></td>
+              <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">
+                  Draft
+                </strong>
+              </td>
+              <td class="govuk-table__cell">14 Jun 2025, 12:34 PM</td>
+              <td class="govuk-table__cell">Rachel Rager</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.js"></script>
+
+
+{% endblock %}

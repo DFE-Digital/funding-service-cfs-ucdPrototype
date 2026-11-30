@@ -1,0 +1,66 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+Edit a funding line structure – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+
+{{ govukBackLink({
+text: "Back",
+href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+        {% include "includes/ReadOnly.html" %}
+        <h1 class="govuk-heading-l govuk-!-margin-bottom-4">
+            <span class="govuk-caption-l">Templates</span>
+            View funding line structure
+        </h1>
+         <h2 class="govuk-heading-m govuk-!-margin-top-6 govuk-!-margin-bottom-6">
+      Template name: 16 - 19 AY-2324
+    </h2>
+        <p class="govuk-body govuk-!-margin-top-6">
+            <span class="govuk-tag govuk-tag--grey">v0.1 Draft</span>
+        </p>
+        <div class="govuk-form-group govuk-!-margin-top-8">
+             <h2 class="govuk-heading-m govuk-!-margin-top-6" for="template-image">
+            Funding line structure
+        </h2>
+        <div class="govuk-form-group">
+            <h3 class="govuk-label-wrapper">
+                <label class="govuk-label" for="fs-name">
+                    Start typing to select a funding line or calculation
+                </label>
+            </h3>
+        </div>    
+            <!-- autocomplete & select (include function) -->
+            <select class="govuk-select" id="fs-name" name="fsName" aria-labelledby="fs-hint">
+
+                {% include "includes/fundingCalculation.html" %}
+            </select>
+        </div>
+    </div>
+</div>
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+        <div class="govuk-form-group govuk-!-margin-bottom-8">
+            <!-- add funding line -->
+            <div style="border: 2px dashed #b1b4b6; padding: 20px;  background: #f3f2f1;">
+                <a href="ro-viewFundingLine.html">
+                <img src="/public/images/fundinglinetree.png" alt="Funding line structure diagram"
+                    style="max-width: 50%; height: auto;"></a>
+            </div>
+        </div>
+    </div>
+</div>
+<link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/accessible-autocomplete@2.0.4/dist/accessible-autocomplete.min.js"></script>
+
+{% endblock %}

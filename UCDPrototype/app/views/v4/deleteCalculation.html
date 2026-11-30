@@ -1,0 +1,64 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+Delete a calculation – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+{{ govukBackLink({
+text: "Back",
+href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+
+        <!-- body start -->
+        <h1 class="govuk-heading-l">
+            Delete a calculation
+        </h1>
+        <p class="govuk-body govuk-!-font-size-24 govuk-!-margin-top-6 govuk-!-margin-bottom-6">
+            Calculation name: Students_Post 16 Funded Places_Value
+        </p>
+        <div class="govuk-warning-text govuk-!-font-size-24">
+            <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+            <strong class="govuk-warning-text__text">
+                <span class="govuk-visually-hidden">Warning</span>
+                You will lose all associated calculations.
+            </strong>
+        </div>
+        <div class="govuk-form-group">
+            <fieldset class="govuk-fieldset" aria-describedby="confirm">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+                    <h2 class="govuk-fieldset__heading">
+                        Declaration
+                    </h2>
+                </legend>
+
+                <span id="confirm" class="govuk-visually-hidden">
+                    Delete confirmation
+                </span>
+
+                <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+                    <div class="govuk-checkboxes__item">
+                        <input class="govuk-checkboxes__input" id="checkbox" name="checkbox1" type="checkbox">
+                        <label class="govuk-label govuk-checkboxes__label" for="checkbox">
+                            I understand this action cannot be undone
+                        </label>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <a href="manageFundingLineStructure-delete.html" type="submit" class="govuk-button govuk-button--warning"
+            data-module="govuk-button">
+            Delete
+        </a>
+
+    </div>
+</div>
+{% endblock %}

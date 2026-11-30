@@ -1,0 +1,33 @@
+{% extends "layouts/v3.html" %}
+
+{% block pageTitle %}
+Create a template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+{% include "includes/phaseBanner.html" %}
+
+{{ govukBackLink({
+text: "Back",
+href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+        <!-- Manage data heading -->
+        <h1 class="govuk-heading-l">
+            Template creation failed
+        </h1>
+        <p class="govuk-body govuk-!-margin-top-6 govuk-!-margin-bottom-6">There is no funding stream or funding period
+            available at this time to create a template.</p>
+        <p class="govuk-body">
+If you need help, <a href="mailto:admin@example.com">send an email to your system administrator</a>.</p>
+        <p class="govuk-body">Your current system administrator is <strong>Robert Sparks</strong>.</p>
+    </div>
+</div>
+
+{% endblock %}
